@@ -165,8 +165,8 @@ label.c{display:flex;align-items:center;gap:9px;min-height:44px}label.c input{wi
   </div>
   <p id="phStat">ছবি আপলোড বা এখানে drag করুন — face অটো-কার্টুন হয়ে 3D character-এ বসে যাবে।</p>
   <div id="phModes" class="ph-modes" hidden>
-   <button type="button" id="pmAI" aria-pressed="true">AI ডিটেক্ট</button>
    <button type="button" id="pmDraw" aria-pressed="false">হাতে ড্র করুন</button>
+   <button type="button" id="pmAI" aria-pressed="false">AI ডিটেক্ট</button>
    <button type="button" id="pmMove" aria-pressed="false">সরান / Zoom</button>
   </div>
   <div id="phEdit" hidden>
@@ -952,6 +952,8 @@ const drawPhGuide=()=>{const c=$('phCv'),x=c.getContext('2d');x.clearRect(0,0,24
   // Soft dot at start point so user knows where to close the loop
   x.setLineDash([]);x.fillStyle='#fff6df';x.beginPath();x.arc(phLassoLive[0][0]*W,phLassoLive[0][1]*W,4.5,0,7);x.fill();
   x.restore();return}
+ // Before user picks a mode ('choose'), display the clean uploaded photo with no forced cutout overlay
+ if(phTool==='choose'&&!phLassoLive&&!phTex)return;
  if(st==='head'){
   // Show live cutout silhouette + dimmed removed background so user immediately sees their 3D head!
   if(phSeg&&phSeg.pts){
@@ -1002,7 +1004,8 @@ const applyAutoColors=()=>{if(!phImg)return;renderPhRaw();
  if(cols.skin)$('fSkin').value=cols.skin;if(cols.hc||oc.hc)$('fHc').value=cols.hc||oc.hc;if(oc.shirt||cols.shirt)$('fShirt').value=oc.shirt||cols.shirt;
  $('fBeard').value='none';$('phStat').textContent='লোকাল মোডে মুখ ডিটেক্ট হয়েছে — প্রয়োজনে zoom বা ব্যাকগ্রাউন্ড কাটা ঠিক করুন।';regenPh(true,true)};
 const regenPh=(now,syncSkin)=>{const run=()=>{if(!phImg){if(phTex)prev3();return}renderPhRaw();
- const st=$('fPhStyle').value;$('phBgWrap').hidden=st!=='head';
+ if(phTool==='choose'&&!phLasso&&!phAI){drawPhGuide();return}
+ const st=$('fPhStyle').value;$('phBgWrap').hidden=st!=='head'||(phTool==='draw'&&!!phLasso);
  if(st==='classic'){phSeg=null;phAv=null;phPts=null;phTex=phSrcUrl||phRaw.toDataURL('image/jpeg',.82);drawPhGuide();prev3();return}
  const out=cartoonizeFace(phRaw,st,+$('phStr').value,+$('phBgTol').value);
  if(syncSkin){const sm=sampleFaceSkin(out,null);if(sm)$('fSkin').value=sm}
@@ -1045,10 +1048,12 @@ const runAIDetect=async()=>{if(!phImg)return;phLasso=null;phLassoLive=null;setPh
  $('phZoom').value=f.zoom.toFixed(2);$('phRot').value=phState.rot;$('phBgTol').value=phAI?38:44;
  phUi(true);applyAutoColors();drawPhGuide()};
 const loadPhotoFile=file=>{if(!file||!file.type.startsWith('image/')){$('phStat').textContent='দয়া করে একটি ছবি (JPG/PNG/WebP) দিন।';return}
- $('phStat').textContent='AI দিয়ে মাথা, চুল ও মুখ ডিটেক্ট হচ্ছে…';
- const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=async()=>{phImg=im;phSrcUrl=null;phAI=null;phLm=null;phLasso=null;phLassoLive=null;
-  $('fPhStyle').value='head';$('phStr').value=0.72;$('fPhReact').checked=true;
-  await runAIDetect()};
+ $('phStat').textContent='ছবি লোড হচ্ছে…';
+ const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{phImg=im;phSrcUrl=null;phAI=null;phLm=null;phLasso=null;phLassoLive=null;phSeg=null;phTex=null;phAv=null;phPts=null;
+  phState={ox:0,oy:0,zoom:1,rot:0};
+  $('phZoom').value=1;$('phRot').value=0;$('fPhStyle').value='head';$('phStr').value=0.72;$('phBgTol').value=40;$('fPhReact').checked=true;
+  phUi(true);setPhTool('choose');$('phStat').textContent='ছবি লোড হয়েছে! নিচ থেকে "হাতে ড্র করুন" অথবা "AI ডিটেক্ট" বেছে নিন।';
+  renderPhRaw();drawPhGuide();prev3()};
   im.onerror=()=>{$('phStat').textContent='ছবিটা পড়া যায়নি, অন্য ছবি চেষ্টা করুন।';};im.src=rd.result};rd.readAsDataURL(file)};
 const clearPhoto=()=>{phImg=null;phTex=null;phAv=null;phPts=null;phSeg=null;phAI=null;phLm=null;phLasso=null;phLassoLive=null;phSrcUrl=null;$('fPhoto').value='';phUi(false);$('phStat').textContent='ছবি আপলোড বা এখানে drag করুন — face অটো-কার্টুন হয়ে 3D character-এ বসে যাবে।';prev3()};
 /* preview: one head drawn with the main renderer, then copied into the dialog */
@@ -1056,11 +1061,11 @@ const ps=new T.Scene();ps.background=new T.Color('#2f7f73');ps.add(new T.Hemisph
 const prev3=()=>{if(!$('dlg').open)return;pm.tx?.dispose?.();pm.root.traverse(o=>{o.geometry?.dispose()});pm.c=read();pm.mood='worried';pm.build();pc.aspect=cam.aspect;pc.updateProjectionMatrix();rn.render(ps,pc);const w=cv.width,h=cv.height,m=Math.min(w,h);$('pv').getContext('2d').drawImage(cv,(w-m)/2,(h-m)/2,m,m,0,0,320,320);rn.render(sc,cam);if(pm.c.photoTex&&pm.c.photoStyle!=='classic'&&!photoCache.get(pm.c.photoTex)?.ok)getPhotoCanvas(pm.c.photoTex,()=>prev3())};
 const open=c=>{c={...DEF,...c};if(c.beard===true)c.beard='full';for(const k in F)$(F[k]).value=c[k]||DEF[k]||'';$('fGl').checked=!!c.glasses;$('fTil').checked=!!c.til;
  phImg=null;phSrcUrl=null;phSeg=null;phAI=null;phLasso=null;phLassoLive=null;phTex=c.photoTex||null;phAv=c.photoAv||null;phPts=c.headPts||null;phLm=c.headLm||null;$('fPhoto').value='';$('fPhStyle').value=c.photoStyle||'head';$('phStr').value=c.photoStr??.72;$('phBgTol').value=c.photoBgTol??44;$('fPhReact').checked=c.photoReact!==false;
- phUi(!!phTex);setPhTool('ai');$('phStat').textContent=phTex?'বর্তমান কার্টুন মুখ ব্যবহার হচ্ছে — বদলাতে নতুন ছবি দিন।':'ছবি আপলোড বা এখানে drag করুন — face অটো-কার্টুন হয়ে 3D character-এ বসে যাবে।';
+ phUi(!!phTex);setPhTool('choose');$('phStat').textContent=phTex?'বর্তমান কার্টুন মুখ ব্যবহার হচ্ছে — বদলাতে নতুন ছবি দিন।':'ছবি আপলোড বা এখানে drag করুন — face অটো-কার্টুন হয়ে 3D character-এ বসে যাবে।';
  $('fBench').hidden=!!ed;$('dlg').showModal();if(phTex)drawPhGuide();prev3()};
 $('fm').oninput=ev=>{const id=ev.target.id;if(/fName|fExc|fMod/.test(id))return;
- if(id==='phZoom'){phState.zoom=+ev.target.value;if(phLasso)phLasso=null;regenPh();return}
- if(id==='phRot'){phState.rot=+ev.target.value;if(phLasso)phLasso=null;regenPh();return}
+ if(id==='phZoom'){phState.zoom=+ev.target.value;if(phLasso)phLasso=null;if(phTool==='choose'){renderPhRaw();drawPhGuide()}else regenPh();return}
+ if(id==='phRot'){phState.rot=+ev.target.value;if(phLasso)phLasso=null;if(phTool==='choose'){renderPhRaw();drawPhGuide()}else regenPh();return}
  if(id==='phStr'||id==='phBgTol'||id==='fPhStyle'){regenPh();return}
  if(id==='fSkin'&&phImg){regenPh();return}
  prev3()};
