@@ -338,12 +338,7 @@ dynTex.push(wallBnTex);
  const wbmMat=new T.MeshStandardMaterial({map:wallBnTex,roughness:.52,emissive:'#ffffff',emissiveMap:wallBnTex,emissiveIntensity:.45});
  box(.04,bh+.05,bw+.05,woodD,[bx,by,bz],sc,false);
  const wbm=mesh(new T.PlaneGeometry(bw,bh),wbmMat,[bx+.024,by,bz],sc,false);
- wbm.rotation.y=Math.PI/2;
- // Mirror the same horizontal banner along the upper right wall
- const rx=W-.05;
- box(.04,bh+.05,bw+.05,woodD,[rx,by,bz],sc,false);
- const rbm=mesh(new T.PlaneGeometry(bw,bh),wbmMat,[rx-.024,by,bz],sc,false);
- rbm.rotation.y=-Math.PI/2}
+ wbm.rotation.y=Math.PI/2}
 // Small sticky notes taped around the blackboard frame
 for(const[sx,sy,col,txt,rz]of[[-2.08,1.6,'#ffe156','চা বিরতি!',-.09],[2.06,2.8,'#ff9ec4','পরীক্ষা কবে?',.08],[-2.06,2.88,'#9bf6ff','প্রক্সি প্লিজ',.06],[2.05,1.55,'#caffbf','নোট দাও!',-.07]]){
  const nt=tex(220,220,(x,w,h)=>{x.fillStyle=col;x.fillRect(0,0,w,h);x.fillStyle='rgba(0,0,0,.07)';x.fillRect(0,0,w,28);x.fillStyle='#2b1b10';x.textAlign='center';x.font='700 40px '+FD;x.fillText(txt,w/2,126)});
