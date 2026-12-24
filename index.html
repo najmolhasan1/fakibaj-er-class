@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
 <title>ফাঁকিবাজের ক্লাস</title>
-<meta name="claude:search" content="A slapstick 3D classroom game in Bangla. The player is the teacher: call a cartoon student from the bench, pick hand or backside, then swipe, click or move in front of the webcam to swing a cane, ruler, duster or giant keyboard. Other punishments are ear-holding squats, standing on a stool and writing lines, and a 30-second combo mode keeps a high score. Students yelp, hop and promise to finish their modules. Includes a cartoon student maker with live preview for face shape, eyes, nose, hair and beard. Similar to a whack or stress-relief toy.">
+<meta name="claude:search" content="A slapstick 3D classroom game in Bangla for college and university students. The player is the teacher: call a cartoon student from the bench, pick hand or backside, then swipe, click or move in front of the webcam to swing a cane, ruler, duster or giant keyboard. Other punishments are ear-holding squats, standing on a stool and writing lines, and a 30-second combo mode keeps a high score. Students yelp, hop and promise to finish their chapters. Includes a cartoon student maker with photo-to-3D-head conversion. Similar to a whack or stress-relief toy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@500;600;700&family=Hind+Siliguri:wght@500;600;700&display=swap">
 <style>
@@ -193,7 +193,7 @@ label.c{display:flex;align-items:center;gap:9px;min-height:44px}label.c input{wi
  </div>
  <label class="w">নাম<input id="fName" maxlength="18" required autocomplete="off"></label>
  <label class="w">অজুহাত<input id="fExc" maxlength="60" autocomplete="off"></label>
- <label>বাকি module<input id="fMod" type="number" min="1" max="99" value="7"></label>
+ <label>বাকি চ্যাপ্টার<input id="fMod" type="number" min="1" max="99" value="7"></label>
  <label>চুল<select id="fHair"><option value="short">ছোট</option><option value="spiky">খাড়া</option><option value="curly">কোঁকড়া</option><option value="long">লম্বা</option><option value="cap">ক্যাপ</option><option value="bald">টাক</option></select></label>
  <label>গায়ের রং<input id="fSkin" type="color"></label><label>জামা<input id="fShirt" type="color"></label>
  <label>চুলের রং<input id="fHc" type="color"></label><label>মুখের গড়ন<select id="fShape"><option value="round">গোল</option><option value="long">লম্বাটে</option><option value="wide">চওড়া</option></select></label><label>চোখ<select id="fEye"><option value="mid">মাঝারি</option><option value="big">বড়</option><option value="small">ছোট</option></select></label><label>ভ্রু<select id="fBrow"><option value="mid">মাঝারি</option><option value="thick">মোটা</option><option value="thin">চিকন</option></select></label><label>নাক<select id="fNose"><option value="mid">মাঝারি</option><option value="big">বড়</option><option value="small">ছোট</option></select></label><label>দাড়ি-গোঁফ<select id="fBeard"><option value="none">নাই</option><option value="full">চাপ দাড়ি</option><option value="stub">খোঁচা দাড়ি</option><option value="mus">শুধু গোঁফ</option><option value="goat">ফ্রেঞ্চকাট</option></select></label>
@@ -207,18 +207,18 @@ const $=i=>document.getElementById(i),T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),R=
 T.ColorManagement.legacyMode=false;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const SEED=[
- {name:'আবির',mod:9,exc:'ভাই, নেট ছিল না!',hair:'spiky',skin:'#c98d5e',shirt:'#e2442f'},
- {name:'রাফি',mod:14,exc:'Video দেখছি তো… thumbnail পর্যন্ত!',hair:'curly',skin:'#a86c43',shirt:'#f4a91c',glasses:true},
- {name:'সজীব',mod:5,exc:'VS Code update নিচ্ছিল ভাই!',hair:'short',skin:'#d9a273',shirt:'#2f7fc4',beard:true},
- {name:'জিসান',mod:21,exc:'কাল থেকে পাক্কা শুরু করব!',hair:'cap',skin:'#b97a4d',shirt:'#7a4fb0'},
- {name:'মিথুন',mod:7,exc:'বিড়াল laptop-এর উপর ঘুমাচ্ছিল!',hair:'long',skin:'#c58a5c',shirt:'#1f9d8a',glasses:true},
- {name:'তুষার',mod:11,exc:'Code লিখছিলাম, save করতে ভুলে গেছি!',hair:'bald',skin:'#8f5a38',shirt:'#f0e4c8',beard:true}];
-const TS={scale:['পুরা ৩০ cm-ই লাগছে!','মাপ নিতেছেন, না মারতেছেন?!'],duster:['হাঁচ্চো! চকের গুঁড়া!','আমি কি blackboard নাকি?!'],kb:['Ctrl+Z! Ctrl+Z!','Esc! Esc! Esc!','Enter key পিঠে লাগছে!']};
+ {name:'আবির',mod:9,exc:'স্যার, জ্যামে আটকা ছিলাম!',hair:'spiky',skin:'#c98d5e',shirt:'#e2442f'},
+ {name:'রাফি',mod:14,exc:'রাত জেগে অ্যাসাইনমেন্ট… মানে রিলস দেখছিলাম!',hair:'curly',skin:'#a86c43',shirt:'#f4a91c',glasses:true},
+ {name:'সজীব',mod:5,exc:'অ্যালার্ম দিছিলাম স্যার, ফোনের চার্জ শেষ!',hair:'short',skin:'#d9a273',shirt:'#2f7fc4',beard:true},
+ {name:'জিসান',mod:21,exc:'কাল থেকে পাক্কা সিরিয়াস হবো!',hair:'cap',skin:'#b97a4d',shirt:'#7a4fb0'},
+ {name:'মিথুন',mod:7,exc:'স্যার, বন্ধুর নোট কপি করতে গিয়ে দেরি!',hair:'long',skin:'#c58a5c',shirt:'#1f9d8a',glasses:true},
+ {name:'তুষার',mod:11,exc:'অ্যাসাইনমেন্ট লিখছিলাম, সেভ করতে ভুলে গেছি!',hair:'bald',skin:'#8f5a38',shirt:'#f0e4c8',beard:true}];
+const TS={scale:['পুরা ৩০ cm-ই লাগছে!','মাপ নিতেছেন, না মারতেছেন?!','জ্যামিতি বক্স এখন অস্ত্র?!'],duster:['হাঁচ্চো! চকের গুঁড়া!','আমি কি বোর্ড নাকি স্যার?!','চোখে চক ঢুকে গেল!'],kb:['মাথায় Ctrl+Z মারেন স্যার!','Esc! Esc! বাসায় যাব!','কিবোর্ড দিয়েও মারা যায় নাকি?!']};
 const SAY={
- hand:['উফফ!','আআহ! হাত গেল!','উহুহু! এই হাত দিয়েই তো code লিখি!','আউচ! Ctrl+Z! Ctrl+Z!','ও মা গো!'],
- back:['ওরে বাবা রে!','আআউ! আজ আর বসতে পারব না!','উফফ! দাঁড়ায়ে class করব ভাই!','আআআহ! Error! Error!','ও মা গো, গেছি!'],
- beg:['আর হবে না ভাই!','আস্তে ভাই, আস্তে!','এখনই module খুলতেছি!','আর একটা সুযোগ দেন!'],
- done:['আজ রাতেই সব module শেষ করব, promise!','কান ধরছি, আর ফাঁকি দিব না!','সোজা হয়ে গেছি ভাই, পড়তে বসলাম!']};
+ hand:['উফফ!','আআহ! হাত গেল!','উহুহু! এই হাত দিয়েই তো পরীক্ষা লিখি!','ও মা গো! কলম ধরব কেমনে!','আউচ! অ্যাসাইনমেন্ট লিখব কেমনে!'],
+ back:['ওরে বাবা রে!','আআউ! আজ আর বেঞ্চে বসতে পারব না!','উফফ! দাঁড়ায়ে ক্লাস করব স্যার!','আআআহ! ভাইভা দিতেও বসতে পারব না!','ও মা গো, গেছি!'],
+ beg:['আর হবে না স্যার!','আস্তে স্যার, আস্তে!','এখনই বই খুলতেছি!','আর একটা সুযোগ দেন স্যার!','প্রক্সি দিব না আর, প্রমিস!'],
+ done:['আজ রাতেই সব চ্যাপ্টার শেষ করব, প্রমিস!','কান ধরছি, আর ক্লাস ফাঁকি দিব না!','সোজা হয়ে গেছি স্যার, পড়তে বসলাম!','কাল থেকে ফার্স্ট বেঞ্চে বসব!']};
 
 /* renderer, room */
 const cv=$('cv'),rn=new T.WebGLRenderer({canvas:cv,antialias:true});
@@ -256,7 +256,7 @@ for(const z of wz){const p=mesh(new T.PlaneGeometry(1.7,1.8),new T.MeshBasicMate
 let hits=0,studs=[];const FD="'Baloo Da 2','Noto Sans Bengali','Hind Siliguri',sans-serif";
 const bt=tex(1400,560,(x,w,h)=>{x.fillStyle='#1f4a3d';x.fillRect(0,0,w,h);for(let i=0;i<9;i++){x.fillStyle='rgba(255,255,255,.022)';x.beginPath();x.ellipse(R()*w,R()*h,240,60,R()*3,0,7);x.fill()}
  x.fillStyle='#fdf8e6';x.textAlign='center';x.font='800 104px '+FD;x.fillText('ক্লাস ফাঁকি = বেত ফ্রি',w/2,165);x.fillStyle='#ffd257';x.fillRect(260,204,880,6);
- x.font='600 76px '+FD;x.fillStyle='#fdf8e6';x.fillText('আজকের বাড়ি: '+bn(hits),w*.29,335);x.fillText('সোজা হয়েছে: '+bn(studs.filter(s=>s.lazy<=0).length),w*.72,335);x.fillStyle='#ffb3a5';x.font='600 60px '+FD;x.fillText('while(ফাঁকি){ বেত++; }',w/2,470)});
+ x.font='600 76px '+FD;x.fillStyle='#fdf8e6';x.fillText('আজকের বাড়ি: '+bn(hits),w*.29,335);x.fillText('সোজা হয়েছে: '+bn(studs.filter(s=>s.lazy<=0).length),w*.72,335);x.fillStyle='#ffb3a5';x.font='600 60px '+FD;x.fillText('ফাঁকি = প্রক্সি বাতিল!',w/2,470)});
 box(4.3,1.86,.08,woodD,[0,2.2,Zb+.06]);mesh(new T.PlaneGeometry(4.12,1.66),new T.MeshStandardMaterial({map:bt,roughness:.95}),[0,2.2,Zb+.11],sc,false);box(4.1,.05,.16,wood,[0,1.26,Zb+.14]);
 /* shelf, almirah, clock, door, chart */
 const sh=new T.Group();sh.position.set(-3.35,0,Zb+.3);sc.add(sh);box(1.2,2,.06,woodD,[0,1,-.2],sh);for(const y of[.05,.68,1.32,1.97])box(1.2,.06,.42,wood,[0,y,0],sh);for(const s of[-.6,.6])box(.06,2,.42,wood,[s,1,0],sh);
@@ -264,15 +264,75 @@ for(const y of[.08,.71,1.35])for(let x=-.5;x<.48;){const w=.05+R()*.05,h=.32+R()
 box(1.15,2.35,.08,M('#7d4a22',.6),[3.35,1.175,Zb+.08]);for(const y of[.62,1.7])box(.8,.8,.05,wood,[3.35,y,Zb+.13]);mesh(new T.SphereGeometry(.045),M('#e8b840',.3,{metalness:.8}),[2.93,1.15,Zb+.2]);
 const ck=mesh(new T.CylinderGeometry(.27,.27,.06,32),M('#fffaf0'),[3.35,2.95,Zb+.1]);ck.rotation.x=Math.PI/2;const rim=mesh(new T.TorusGeometry(.27,.03,8,32),M('#e2442f'),[3.35,2.95,Zb+.13]);
 const hm=box(.022,.2,.01,M('#222'),[0,.09,.02],rim),hh=box(.03,.14,.01,M('#222'),[.05,.03,.02],rim);hh.rotation.z=-1;
-const ct=tex(512,680,(x,w,h)=>{x.fillStyle='#fff8e4';x.fillRect(0,0,w,h);x.fillStyle='#e2442f';x.fillRect(0,0,w,120);x.fillStyle='#fff';x.textAlign='center';x.font='800 70px '+FD;x.fillText('অজুহাত চার্ট',w/2,86);x.fillStyle='#3a2412';x.font='600 52px '+FD;['নেট ছিল না','কারেন্ট গেছে','ঘুম পাইছে','বিড়াল','কাল করব'].forEach((s,i)=>{x.fillText(s,w/2,210+i*92);x.fillStyle='#e2442f';x.fillRect(90,192+i*92,w-180,6);x.fillStyle='#3a2412'})});
+const ct=tex(512,680,(x,w,h)=>{x.fillStyle='#fff8e4';x.fillRect(0,0,w,h);x.fillStyle='#e2442f';x.fillRect(0,0,w,120);x.fillStyle='#fff';x.textAlign='center';x.font='800 70px '+FD;x.fillText('অজুহাত চার্ট',w/2,86);x.fillStyle='#3a2412';x.font='600 52px '+FD;['জ্যামে ছিলাম','কারেন্ট গেছে','ঘুম পাইছে','বাস পাইনি','কাল করব'].forEach((s,i)=>{x.fillText(s,w/2,210+i*92);x.fillStyle='#e2442f';x.fillRect(90,192+i*92,w-180,6);x.fillStyle='#3a2412'})});
 const ch=mesh(new T.PlaneGeometry(1.05,1.4),new T.MeshStandardMaterial({map:ct}),[W-.03,2.1,-2.9],sc,false);ch.rotation.y=-Math.PI/2;
+/* extra funny social-media & college-life meme posters */
+const dynTex=[];
+const poster=(hdr,bg,hc,lines,pos,ry,pw=1.02,ph=1.35,rotZ=0,strike=false)=>{
+ const pt=tex(512,680,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle=hc;x.lineWidth=14;x.strokeRect(10,10,w-20,h-20);
+  x.fillStyle=hc;x.fillRect(0,0,w,124);x.fillStyle='#fff';x.textAlign='center';x.font='800 56px '+FD;x.fillText(hdr,w/2,84,w-36);
+  x.fillStyle='#2a1a0e';x.font='700 40px '+FD;lines.forEach((s,i)=>{const yy=208+i*88;x.fillText(s,w/2,yy,w-54);if(strike){x.fillStyle=hc;x.fillRect(70,yy-14,w-140,5);x.fillStyle='#2a1a0e'}else if(i<lines.length-1){x.fillStyle='rgba(0,0,0,.1)';x.fillRect(58,yy+24,w-116,3);x.fillStyle='#2a1a0e'}})
+  // corner tape strips
+  x.fillStyle='rgba(255,244,195,.75)';x.save();x.translate(48,26);x.rotate(-.5);x.fillRect(-34,-12,68,24);x.restore();x.save();x.translate(w-48,26);x.rotate(.5);x.fillRect(-34,-12,68,24);x.restore()});
+ dynTex.push(pt);
+ const m=mesh(new T.PlaneGeometry(pw,ph),new T.MeshStandardMaterial({map:pt,roughness:.9}),pos,sc,false);m.rotation.set(0,ry,rotZ);return m};
+// Right wall posters
+poster('ভাইরাল ডায়ালগ','#fff3d1','#7a4fb0',['চা খাই, জ্ঞান নেই','হেবি হইছে ভাই!','খেলা হবে!','ভালো থাকিস দোস্ত','রিপ্লাই কই?'],[W-.03,2.1,-1.1],-Math.PI/2,1.02,1.35,.02);
+poster('লাস্ট বেঞ্চ আইন','#e8f7f3','#1f9d8a',['স্যার দেখলেই বই!','প্রক্সি দেওয়া ফরজ','সিঙ্গারা লুকিয়ে খা','নোট = কপি-পেস্ট','ঘুম পেলে চোখে পানি'],[W-.03,2.1,-4.9],-Math.PI/2,1.02,1.35,-.018);
+poster('ক্যান্টিন নিয়ম','#fff6e0','#d97b18',['সিঙ্গারা — ১০৳','রং চা — ১০৳','সমোসা — ১৫৳','বাকি: কখনোই না!','আড্ডা আনলিমিটেড'],[W-.03,2.1,-6.75],-Math.PI/2,.98,1.3,.015);
+// Back wall poster above bookshelf
+poster('রাতের প্ল্যান','#ffece8','#c83e2b',['৯টা: পড়তে বসব','১১টা: ১টা রিলস','১টা: সাজেশন খুঁজি','৩টা: ভোরে উঠব','৮টা: স্যার অসুস্থ!'],[-3.35,2.68,Zb+.09],0,.98,1.14,-.025);
+// Left wall pillars between windows
+poster('ফাঁকিবাজ অ্যাওয়ার্ড','#fff8d6','#c98810',['🥇 প্রক্সি মাস্টার','🥈 লেট এন্ট্রি কিং','🥉 সিঙ্গারা হিরো','🏆 ঘুম স্পেশালিস্ট','⭐ ব্যাকবেঞ্চ বস'],[-W+.03,2.1,-4.9],Math.PI/2,.88,1.22,.02);
+poster('ভাইরাল মিম বোর্ড','#eaf3ff','#2f7fc4',['পড়াশোনা হবে কাল','ব্রেকআপ? চা খা!','পরীক্ষা পিছাক!','সব দোষ ইন্টারনেট','আরে ধুর! বাদ দে'],[-W+.03,2.1,-2.1],Math.PI/2,.88,1.22,-.02);
+poster('প্রক্সি রেট চার্ট','#f6ecff','#6b3fa0',['১ ক্লাস — ১টা চা','ল্যাব — সিঙ্গারা','ভাইভা — দোয়া ফ্রি','নোটস — কপি ফ্রি','ফাঁকি — ১০০%'],[-W+.03,2.1,.85],Math.PI/2,.92,1.24,.015);
+// Small sticky notes taped around the blackboard frame
+for(const[sx,sy,col,txt,rz]of[[-2.08,1.6,'#ffe156','চা বিরতি!',-.09],[2.06,2.8,'#ff9ec4','পরীক্ষা কবে?',.08],[-2.06,2.88,'#9bf6ff','প্রক্সি প্লিজ',.06],[2.05,1.55,'#caffbf','নোট দাও!',-.07]]){
+ const nt=tex(220,220,(x,w,h)=>{x.fillStyle=col;x.fillRect(0,0,w,h);x.fillStyle='rgba(0,0,0,.07)';x.fillRect(0,0,w,28);x.fillStyle='#2b1b10';x.textAlign='center';x.font='700 40px '+FD;x.fillText(txt,w/2,126)});
+ dynTex.push(nt);
+ const sm=mesh(new T.PlaneGeometry(.34,.34),new T.MeshStandardMaterial({map:nt,roughness:.9}),[sx,sy,Zb+.13],sc,false);sm.rotation.z=rz}
 /* fans and tubes */
 const fans=[-1.6,-5.4].map(z=>{const g=new T.Group();g.position.set(0,3.02,z);sc.add(g);box(.04,.5,.04,steel,[0,.25,0],g);mesh(new T.CylinderGeometry(.13,.13,.12,20),M('#f2ead4'),[0,0,0],g);for(let i=0;i<3;i++){const b=new T.Group();b.rotation.y=i*2.094;g.add(b);box(.72,.015,.15,M('#f2ead4'),[.47,0,0],b,false)}return g});
 for(const z of[-3.5,-7])box(1.5,.06,.08,new T.MeshBasicMaterial({color:'#fffbe8'}),[2.4,3.4,z],sc,false);
-/* benches: 3 columns x 3 rows */
+/* benches: 3 columns x 3 rows with authentic handwritten student graffiti & doodles */
+const GRAFF=[
+ ['সেফুদা + হাসিনা ♥','প্রক্সি দে দোস্ত!','R + M ♥','স্যার ঘুমায়'],
+ ['চা খাই, জ্ঞান নেই','শেষ বেঞ্চ = সেরা বেঞ্চ','A + S ♥','পরীক্ষা কবে?'],
+ ['সেফুদা ♥ চা','N + T','মনে পড়ে তোরে','আজ আর ক্লাস নাই'],
+ ['S + H ♥','ব্রেকআপ ২০২৬','লাভ ইউ দোস্ত','মডেল টেস্ট ক্যানসেল'],
+ ['K + R ♥','ঘুম পাইছে ভাই','সিঙ্গারা খাওয়াবে?','T + J'],
+ ['সেফুদা জিন্দাবাদ','আমি পাস করব না','M + F ♥','পড়াশোনা হবে কাল'],
+ ['S + H','রাত জেগে রিলস','D + A ♥','বাস পাইনি'],
+ ['ক্লাস বোরিং','প্রক্সি = ৫০৳','P + N ♥','চা লাগবে!'],
+ ['হেল্প মি!','কাল থেকে সিরিয়াস','E + R ♥','নোট দাও']];
+const drawHeart=(x,cx,cy,sz,col)=>{x.save();x.fillStyle=col;x.beginPath();x.moveTo(cx,cy+sz*.35);x.bezierCurveTo(cx-sz,cy-sz*.35,cx-sz*.5,cy-sz,cx,cy-sz*.25);x.bezierCurveTo(cx+sz*.5,cy-sz,cx+sz,cy-sz*.35,cx,cy+sz*.35);x.fill();x.restore()};
+const drawXO=(x,ox,oy,s,col)=>{x.save();x.strokeStyle=col;x.lineWidth=3.5;for(const i of[1,2]){x.beginPath();x.moveTo(ox+i*s,oy);x.lineTo(ox+i*s,oy+s*3);x.moveTo(ox,oy+i*s);x.lineTo(ox+s*3,oy+i*s);x.stroke()}x.font='700 '+Math.round(s*.8)+'px '+FD;x.fillStyle=col;x.textAlign='center';x.fillText('X',ox+s*.5,oy+s*.8);x.fillText('O',ox+s*1.5,oy+s*1.8);x.fillText('X',ox+s*2.5,oy+s*2.8);x.restore()};
+const benchWoodTex=(lines,isFront)=>tex(1024,isFront?256:360,(x,w,h)=>{
+ x.fillStyle='#9a5f2f';x.fillRect(0,0,w,h);
+ // wood grain streaks
+ for(let i=0;i<26;i++){x.fillStyle=i%2?'rgba(62,28,8,.11)':'rgba(255,212,155,.07)';x.fillRect(0,R()*h,w,2+R()*7)}
+ // subtle compass scratch lines
+ x.strokeStyle='rgba(255,236,195,.14)';x.lineWidth=2;for(let i=0;i<6;i++){x.beginPath();const sx=R()*w,sy=R()*h;x.moveTo(sx,sy);x.lineTo(sx+(R()-.5)*140,sy+(R()-.5)*36);x.stroke()}
+ const inks=['#182d6b','#1c1b20','#f5f1e4','#992620','#244e39'];
+ x.textAlign='center';
+ lines.forEach((s,i)=>{const col2=i%2,row2=(i/2)|0,px=w*(col2?.65:.25)+(R()-.5)*40,py=h*(isFront?(row2?.76:.34):(row2?.7:.32))+(R()-.5)*14;
+  x.save();x.translate(px,py);x.rotate((R()-.5)*.14);
+  const col=i===0&&isFront?'#fff7e2':pick(inks);x.fillStyle=col;x.font='700 '+(isFront?(44+(R()*8|0)):(46+(R()*10|0)))+'px '+FD;
+  // subtle chalk/whitener shadow for readability on brown wood
+  if(col==='#fff7e2'||col==='#f5f1e4'){x.strokeStyle='rgba(40,20,5,.45)';x.lineWidth=4;x.strokeText(s,0,0,w*.38)}
+  x.fillText(s,0,0,w*.38);
+  if(s.includes('♥')||R()<.4)drawHeart(x,Math.min(w*.17,s.length*9)+18,-18,14+R()*6,pick(['#e23e2f','#ff7aa2','#fff5d6']));
+  x.restore()});
+ // classic handwritten doodles: Tic-Tac-Toe + arrows + stars
+ if(R()<.7)drawXO(x,isFront?w-.13*w:w-.14*w,isFront?48:66,isFront?32:40,pick(['#f5f1e4','#1d1d22']));
+ x.strokeStyle=pick(inks);x.lineWidth=3.5;x.beginPath();const ax=120+R()*220,ay=isFront?h*.72:h*.76;x.moveTo(ax,ay);x.quadraticCurveTo(ax+75,ay-22,ax+155,ay+4);x.stroke();
+ x.beginPath();x.moveTo(ax+140,ay-10);x.lineTo(ax+158,ay+5);x.lineTo(ax+136,ay+15);x.stroke()});
 const seats=[];const skinny=(x,y,z,h,p)=>box(.06,h,.06,woodD,[x,y,z],p);
+let bIdx=0;
 for(const z of[-2.6,-4.3,-6])for(const x of[0,-2.45,2.45]){const g=new T.Group();g.position.set(x,0,z);sc.add(g);
- box(1.5,.06,.46,wood,[0,.76,.5],g);box(1.4,.3,.04,wood,[0,.55,.68],g);box(1.5,.06,.36,wood,[0,.41,-.08],g);
+ const gl=GRAFF[bIdx++%GRAFF.length],tT=benchWoodTex(gl,false),fT=benchWoodTex(gl,true);dynTex.push(tT,fT);
+ const topM=new T.MeshStandardMaterial({map:tT,roughness:.68}),frM=new T.MeshStandardMaterial({map:fT,roughness:.7});
+ box(1.5,.06,.46,topM,[0,.76,.5],g);box(1.4,.3,.04,frM,[0,.55,.68],g);box(1.5,.06,.36,wood,[0,.41,-.08],g);
  for(const s of[-.66,.66]){skinny(s,.38,.66,.76,g);skinny(s,.38,.34,.76,g);skinny(s,.2,.05,.4,g);skinny(s,.2,-.2,.4,g)}
  const lap=new T.Group();lap.position.set(0,.79,.46);g.add(lap);box(.4,.02,.27,M('#aab2b6',.4,{metalness:.4}),[0,.01,0],lap);const sc2=new T.Group();sc2.position.set(0,.02,.135);sc2.rotation.x=.3;lap.add(sc2);box(.4,.27,.015,M('#8b9499',.4,{metalness:.4}),[0,.135,0],sc2);mesh(new T.CircleGeometry(.035,20),new T.MeshBasicMaterial({color:'#ffb81f'}),[0,.14,.009],sc2,false);
  lap.visible=false;seats.push({x,z:z-.05,lap,used:null})}
@@ -830,6 +890,20 @@ const thud=(f,p,d)=>{if(!on||!ac())return;const t=AC.currentTime,o=AC.createOsci
 const yelp=(pw,pi)=>{if(!on||!ac())return;const t=AC.currentTime+.05,d=.3+pw*.35,o=AC.createOscillator(),v=AC.createOscillator(),vg=AC.createGain(),g=AC.createGain();o.type='sawtooth';const f=(190+pw*110)*pi;o.frequency.setValueAtTime(f*.8,t);o.frequency.linearRampToValueAtTime(f*1.5,t+.08);o.frequency.exponentialRampToValueAtTime(f*.7,t+d);v.frequency.value=9;vg.gain.value=9;v.connect(vg).connect(o.frequency);
  for(const[a,b,q,k]of[[820,420,7,1],[1250,850,9,.7],[2700,2300,10,.25]]){const l=AC.createBiquadFilter(),h=AC.createGain();l.type='bandpass';l.Q.value=q;l.frequency.setValueAtTime(a,t);l.frequency.linearRampToValueAtTime(b,t+d);h.gain.value=k*2;o.connect(l).connect(h).connect(g)}env(g,t,.03,.5,d);g.connect(AC.destination);o.start(t);v.start(t);o.stop(t+d+.2);v.stop(t+d+.2)};
 
+/* viral meme & slapstick sound effects (100% Web Audio, zero external latency) */
+const tone=(tp,f0,f1,d,p,w=0,a=.004)=>{if(!on||!ac())return;const t=AC.currentTime+w,o=AC.createOscillator(),g=AC.createGain();o.type=tp;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+d);env(g,t,a,p,d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.08)};
+const sfxBonk=()=>{tone('sine',620,210,.13,.75);tone('triangle',940,320,.08,.45)}; // iconic hollow meme BONK!
+const sfxBoom=()=>{tone('sine',135,34,.45,.95,0,.008);tone('triangle',90,28,.32,.4,0,.005)}; // dramatic Vine-boom DHUM!
+const sfxDuck=()=>{tone('sawtooth',950,620,.09,.3);tone('sawtooth',680,1220,.14,.32,.07);noise(2200,4,.22,.01,.11,1400,.02)}; // squeaky duck slap!
+const sfxWhistle=()=>{tone('sine',520,1750,.18,.38);tone('sine',1750,680,.22,.34,.18)}; // cartoon slide-whistle!
+const sfxBoing=()=>{if(!on||!ac())return;const t=AC.currentTime,o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(420,t+.38);l.frequency.value=22;lg.gain.value=85;l.connect(lg).connect(o.frequency);env(g,t,.01,.55,.42);o.connect(g).connect(AC.destination);o.start(t);l.start(t);o.stop(t+.48);l.stop(t+.48)}; // bouncy spring!
+const sfxDun=()=>{tone('sawtooth',196,190,.16,.28,0);tone('sawtooth',185,178,.16,.28,.16);tone('sawtooth',147,138,.4,.36,.32)}; // comedic dun-dun-DUN!
+const sfxSlap=()=>{noise(2600,1.1,.55,.001,.05,900,0);noise(1900,1.3,.32,.001,.045,700,.09);tone('triangle',480,140,.08,.45,.005)}; // rapid slap echo!
+const sfxWah=()=>{for(const[f0,f1,w,d]of[[392,380,0,.18],[370,358,.18,.18],[349,336,.36,.18],[330,275,.54,.44]])tone('sawtooth',f0,f1,d,.22,w,.02)}; // sad horn gag!
+const sfxTada=()=>{for(const[f,w,d]of[[523,0,.12],[659,.1,.12],[784,.2,.14],[1046,.32,.34]])tone('triangle',f,f,d,.34,w,.01)}; // celebratory finish!
+const MEME_SFX=[sfxBonk,sfxBoom,sfxDuck,sfxWhistle,sfxBoing,sfxSlap,sfxDun];
+let lastSfx=-1;const playMemeSfx=()=>{let i=R()*MEME_SFX.length|0;if(i===lastSfx)i=(i+1)%MEME_SFX.length;lastSfx=i;MEME_SFX[i]()};
+
 /* bubble and interface */
 let bubT=0,bubS=null;const say=(s,m,ow,t=2.4)=>{const b=$('bub');b.textContent=m;b.className=ow?'ow':'';b.hidden=false;bubS=s;bubT=t};
 const hint=m=>$('hint').textContent=m;
@@ -838,20 +912,20 @@ const ddToggle=force=>{const m=$('ddMenu'),b=$('ddBtn'),op=force!==undefined?for
 $('ddBtn').onclick=ev=>{ev.stopPropagation();ddToggle()};
 document.addEventListener('click',ev=>{if(!$('ddWrap').contains(ev.target))ddToggle(false)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('ddMenu').hidden)ddToggle(false)});
-const ui=()=>{const m=$('ddMenu');m.replaceChildren(...studs.map(s=>{const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('span'),n=document.createElement('b'),sm=document.createElement('small');b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected',s===cur);setAv(i,s.c);t.className='dd-txt';n.textContent=s.c.name;sm.textContent=s.lazy<=0?'পড়তে বসেছে':bn(s.c.mod)+'টা module বাকি';t.append(n,sm);b.append(i,t);b.onclick=()=>{ddToggle(false);call(s)};return b}));
- const act=cur||studs[0];if(act){setAv($('ddAv'),act.c);$('ddName').textContent=cur?act.c.name:'বেছে নিন…';$('ddSub').textContent=cur?(act.lazy<=0?'পড়তে বসেছে':bn(act.c.mod)+'টা module বাকি'):bn(studs.length)+' জন student'}
+const ui=()=>{const m=$('ddMenu');m.replaceChildren(...studs.map(s=>{const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('span'),n=document.createElement('b'),sm=document.createElement('small');b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected',s===cur);setAv(i,s.c);t.className='dd-txt';n.textContent=s.c.name;sm.textContent=s.lazy<=0?'পড়তে বসেছে':bn(s.c.mod)+'টা চ্যাপ্টার বাকি';t.append(n,sm);b.append(i,t);b.onclick=()=>{ddToggle(false);call(s)};return b}));
+ const act=cur||studs[0];if(act){setAv($('ddAv'),act.c);$('ddName').textContent=cur?act.c.name:'বেছে নিন…';$('ddSub').textContent=cur?(act.lazy<=0?'পড়তে বসেছে':bn(act.c.mod)+'টা চ্যাপ্টার বাকি'):bn(studs.length)+' জন student'}
  $('tHand').setAttribute('aria-pressed',aim==='hand');$('tBack').setAttribute('aria-pressed',aim==='back');$('bar').style.width=(cur?cur.lazy:0)+'%';$('mt').textContent=cur?cur.c.name+'-এর ফাঁকিবাজি '+bn(Math.round(cur.lazy))+'%':'কাউকে ডাকেন';const P=!!cur?.pun;$('hit').disabled=!cur||P;$('edit').disabled=!cur||P||!!game;$('add').disabled=!!game;document.querySelectorAll('[data-p]').forEach(b=>{b.disabled=!cur||!!game||P;b.setAttribute('aria-pressed',cur?.pun?.k===b.dataset.p)});
  $('tools').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wp));bt.redraw()};
 const setTool=k=>{TOOLS[wp].g.visible=false;wp=k;TOOLS[k].g.visible=true;ui()};
 const tip=()=>hint(cam2?'হাত বামে-ডানে নাড়িয়ে ঘোরান, জোরে ঝাপটে বাড়ি মারেন':'');
-function call(s){if(s===cur||(game&&cur&&game.on&&!(cur.lazy<=0))||(game&&game.t<=0))return;if(cur?.pun)endPun(cur);if(cur&&cur.state!=='seat'){cur.ow=0;cur.fin=false;cur.back()}cur=s;s.fin=false;s.ow=0;if(s.lazy<=0){s.lazy=100;s.book=true}if(game){s.book=false;s.call();tip();ui();return}s.call();const exc=s.c.exc||'ভাই, আমি তো সব দেখছি!';say(s,'জি ভাই? আমাকে ডাকছেন?',0,1.5);clearTimeout(call.t);call.t=setTimeout(()=>{if(cur===s&&!(s.ow>0)&&!s.fin)say(s,exc,0,3)},2300);tip();ui()}
+function call(s){if(s===cur||(game&&cur&&game.on&&!(cur.lazy<=0))||(game&&game.t<=0))return;if(cur?.pun)endPun(cur);if(cur&&cur.state!=='seat'){cur.ow=0;cur.fin=false;cur.back()}cur=s;s.fin=false;s.ow=0;if(s.lazy<=0){s.lazy=100;s.book=true}if(game){s.book=false;s.call();tip();ui();return}s.call();const exc=s.c.exc||'স্যার, আমি তো মন দিয়েই শুনছিলাম!';say(s,'জি স্যার? আমাকে ডাকছেন?',0,1.5);clearTimeout(call.t);call.t=setTimeout(()=>{if(cur===s&&!(s.ow>0)&&!s.fin)say(s,exc,0,3)},2300);tip();ui()}
 function setAim(a){aim=a;if(cur&&cur.state==='front'&&!(cur.ow>0)&&!cur.fin)cur.settle();ui()}
 function strike(p){ac();if(!cur||cd>0||sw||cur.state!=='front'||cur.fin||cur.pun||(game&&game.t<=0))return false;sw={t:0,p:Math.min(1,Math.max(.25,p)),hit:false};noise(500,1.2,.35*p+.08,.09,.09,2600);return true}
 const tgt=()=>{const v=V(0,0,0);if(aim==='hand')cur.arm[0][2].getWorldPosition(v);else{cur.bum.localToWorld(v.set(0,-.02,-.17))}return v};
 function impact(p,at){hits++;cd=game?.22:.42;stop=calm?0:.05;shake=calm?0:.03+p*.05;bs.position.copy(at).add(V(0,.02,.12));bs.visible=true;bl=.2;bs.material.rotation=R()*3;bs.userData.s=.3+p*.35;const s=cur;
- if(aim==='back'&&s.book){s.book=false;noise(260,.8,.9,.002,.12);thud(120,.7,.12);bk.visible=true;bk.position.copy(at);bkv.set(.9,2.4,1);bkl=2.2;s.red[1]=.5;s.ow=.9;s.pose='back';s.setMood('happy');say(s,'হেহে… প্যান্টে JavaScript-এর বই ছিল!',0,2.6);ui();return}
+ if(aim==='back'&&s.book){s.book=false;noise(260,.8,.9,.002,.12);thud(120,.7,.12);sfxWah();bk.visible=true;bk.position.copy(at);bkv.set(.9,2.4,1);bkl=2.2;s.red[1]=.5;s.ow=.9;s.pose='back';s.setMood('happy');say(s,'হেহে… প্যান্টে সাজেশনের বই ছিল!',0,2.6);ui();return}
  if(wp==='kb'){noise(900,.6,.9*p+.3,.001,.12,300);for(let i=0;i<7;i++)noise(3000+R()*2500,4,.5,.001,.025,0,.03+i*.035+R()*.02)}else if(wp==='duster'){noise(500,.6,p+.3,.002,.13,200)}else noise(wp==='scale'?3000:aim==='hand'?2300:1300,.7,.9*p+.25,.001,.07,700);
- if(wp==='bet'||wp==='scale')noise(5200,.8,.4*p,.001,.03);thud(aim==='hand'?210:140,.5*p+.2,.1);yelp(p,s.c.pi||(s.c.pi=.85+R()*.4));
+ if(wp==='bet'||wp==='scale')noise(5200,.8,.4*p,.001,.03);thud(aim==='hand'?210:140,.5*p+.2,.1);yelp(p,s.c.pi||(s.c.pi=.85+R()*.4));playMemeSfx();
  s.lazy=Math.max(0,s.lazy-(7+p*12)*TOOLS[wp].k*(game?2.6:1));if(game){game.c=game.ct>0?game.c+1:1;game.ct=1.6;game.h++;game.s+=10*Math.min(10,game.c)}s.red[aim==='hand'?0:1]=1;s.ow=.95+p*.35;s.hop=calm?0:.5+p*.7;s.pose=aim==='hand'?'owH':'owB';s.setMood('pain');
  const hp=V(0,0,0);s.head.getWorldPosition(hp);drops.forEach(d=>{if(d.key&&wp!=='kb')return;d.o.visible=true;d.o.rotation.set(R()*6,R()*6,0);d.o.position.copy(d.key?at:hp).add(V((R()-.5)*(d.key?.1:.4),.05,.12));d.v.set((R()-.5)*2.4,1+R()*1.6,R()*1.4);d.l=.7+R()*.3});
  if(wp==='duster')puff.forEach(q=>{q.l=.8;q.o.visible=true;q.o.position.copy(at);q.v.set((R()-.5)*1.1,.2+R()*.7,(R()-.3)*.8)});
@@ -864,17 +938,17 @@ function impact(p,at){hits++;cd=game?.22:.42;stop=calm?0:.05;shake=calm?0:.03+p*
 let q9=[];const later=(t,f)=>q9.push({t,f});
 function finish(s,wait){s.fin=true;const live=()=>cur===s&&s.fin;
  if(game){game.n++;game.s+=100;later(.45,()=>{if(!live()||!game||game.t<=0)return;s.fin=false;const i=studs.indexOf(s);call(studs[(i+1)%studs.length])});return}
- later(wait,()=>{if(!live())return;s.pose='done';s.setMood('happy');say(s,pick(SAY.done),0,2.8);ui();later(2.6,()=>{if(!live())return;s.fin=false;s.back();cur=null;ui();
-  if(studs.every(q=>q.lazy<=0))show('পুরো ক্লাস সোজা!','মোট '+bn(hits)+'টা বাড়ি লেগেছে। সবাই এখন module দেখছে।','আবার ফাঁকি শুরু',false);else hint('পরের ফাঁকিবাজকে ডাকেন')})})}
+ later(wait,()=>{if(!live())return;s.pose='done';s.setMood('happy');sfxTada();say(s,pick(SAY.done),0,2.8);ui();later(2.6,()=>{if(!live())return;s.fin=false;s.back();cur=null;ui();
+  if(studs.every(q=>q.lazy<=0))show('পুরো ক্লাস সোজা!','মোট '+bn(hits)+'টা বাড়ি লেগেছে। সবাই এখন মন দিয়ে পড়ছে।','আবার ফাঁকি শুরু',false);else hint('পরের ফাঁকিবাজকে ডাকেন')})})}
 const show=(b,p,a,n)=>{$('msgb').textContent=b;$('msgp').textContent=p;$('again').textContent=a;$('norm').hidden=!n;$('msg').hidden=false};
 /* punishments */
 const PUN={ear:{d:6.4,m:'worried'},bench:{d:6,m:'scared'},write:{d:6.4,m:'cry'}};
 function endPun(s){s.pun=null;stool.visible=easel.visible=false}
 function punish(k){if(game||!cur||cur.state!=='front'||cur.fin||cur.pun||sw){if(cur?.state==='walk')hint('সামনে আসুক আগে');return}ac();const s=cur;clearTimeout(call.t);s.ow=0;s.pun={k,t:0,n:0};s.pose=k==='write'?'write':'ear';s.setMood(PUN[k].m);stool.visible=k==='bench';if(k==='write'){lines=0;wt.redraw();easel.visible=true}ui()}
 function runPun(dt){const s=cur,u=s.pun,P=PUN[u.k];u.t+=dt;s.lazy=Math.max(0,s.lazy-dt/P.d*34);$('bar').style.width=s.lazy+'%';$('mt').textContent=s.c.name+'-এর ফাঁকিবাজি '+bn(Math.round(s.lazy))+'%';const n=Math.floor(u.t/.8);
- if(n>u.n){u.n=n;if(u.k==='ear'){say(s,bn(n)+(n<8?pick(['… উফ!','… হাঁটু শেষ!','… আর কয়টা ভাই?','…']):'! শেষ!'),0,1);thud(170,.25,.08)}
-  else if(u.k==='write'){lines=n;wt.redraw();noise(3800,5,.3,.02,.09,3000);if(n===3)say(s,'Copy-paste করা যাবে না ভাই?',0,2);if(n===6)say(s,'for loop চালাই দেই?',0,1.8)}
-  else{if(n===1)say(s,'সবাই তাকায় আছে ভাই…',0,2);if(n===4){say(s,'পইড়া যামু! পইড়া যামু!',1,1.7);yelp(.3,1)}}}
+ if(n>u.n){u.n=n;if(u.k==='ear'){say(s,bn(n)+(n<8?pick(['… উফ!','… হাঁটু শেষ!','… আর কয়টা স্যার?','…']):'! শেষ!'),0,1);thud(170,.25,.08)}
+  else if(u.k==='write'){lines=n;wt.redraw();noise(3800,5,.3,.02,.09,3000);if(n===3)say(s,'ফটোকপি করে জমা দিলে হবে না স্যার?',0,2);if(n===6)say(s,'বন্ধুকে দিয়ে লিখায় দেই স্যার?',0,1.8)}
+  else{if(n===1)say(s,'পুরো ক্লাস তাকায় আছে স্যার…',0,2);if(n===4){say(s,'পইড়া যামু! পইড়া যামু!',1,1.7);yelp(.3,1)}}}
  if(u.t>=P.d){endPun(s);if(s.lazy<=0)finish(s,.1);else{s.settle();say(s,pick(SAY.beg),0,2)}ui()}}
 /* 30 second combo */
 let best=0;try{best=+localStorage.getItem('faki-best')||0}catch{}
@@ -1129,7 +1203,7 @@ phCv.onpointerup=phCv.onpointercancel=()=>{
  phDrag=null};
 phCv.onwheel=ev=>{if(!phImg)return;ev.preventDefault();phState.zoom=Math.max(.5,Math.min(3,phState.zoom-ev.deltaY*.0012));$('phZoom').value=phState.zoom.toFixed(2);if(phLasso)phLasso=null;regenPh()};
 $('rnd').onclick=()=>{for(const i of['fHair','fShape','fEye','fBrow','fNose','fBeard'])$(i).selectedIndex=R()*$(i).options.length|0;$('fSkin').value=pick(['#e3b48a','#d9a273','#c08457','#a86c43','#8f5a38']);$('fShirt').value=pick(['#e2442f','#f4a91c','#2f7fc4','#7a4fb0','#1f9d8a','#f0e4c8']);$('fHc').value=pick(['#22140e','#22140e','#4a2a17','#8a8a8a','#b5462a']);$('fGl').checked=R()<.4;$('fTil').checked=R()<.25;if(phImg)regenPh(true);else prev3()};
-$('add').onclick=()=>{ed=null;$('dh').textContent='নতুন student';$('fOk').textContent='সামনে ডাকো';open({name:'',exc:'ভাই, কারেন্ট ছিল না!',mod:7,hair:'short',skin:'#c08457',shirt:'#1f9d8a'})};
+$('add').onclick=()=>{ed=null;$('dh').textContent='নতুন student';$('fOk').textContent='সামনে ডাকো';open({name:'',exc:'স্যার, বাস পাইনি!',mod:7,hair:'short',skin:'#c08457',shirt:'#1f9d8a'})};
 $('edit').onclick=()=>{if(!cur)return;ed=cur;$('dh').textContent='চেহারা বদলাও';$('fOk').textContent='বদলাও';open(cur.c)};$('fX').onclick=()=>$('dlg').close();
 const addStu=(c,sitOnly)=>{let st=seats.find(s=>!s.used);if(!st){const o=studs.find(s=>s!==cur);sc.remove(o.root);studs.splice(studs.indexOf(o),1);st=o.seat}
  const s=new Stu(c,st);studs.unshift(s);ui();if(sitOnly){say(s,'বেঞ্চে বসে গেলাম ভাই!',0,2.6);hint(c.name+' বেঞ্চে বসে আছে। তার উপর ক্লিক করে সামনে ডাকুন।')}else call(s)};
@@ -1138,7 +1212,7 @@ $('fm').onsubmit=()=>{const c=read();if(ed){Object.assign(ed.c,c);if(!c.photoTex
 
 let last=0,avg=.016,fr=0,q=0;function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);last=now;watch(now);tick(dt);rn.render(sc,cam);avg+=(dt-avg)*.03;if(++fr>90&&avg>.03&&q<2){fr=0;q++;rn.setPixelRatio(q>1?.8:1);rn.shadowMap.autoUpdate=q<2;size()}}
 function start(d){const list=d?.studs||SEED;list.slice(0,9).forEach((c,i)=>studs.push(new Stu({...c},seats[i])));hits=d?.hits||0;aim=d?.aim||'hand';if(TOOLS[d?.wp])setTool(d.wp);size();const ro=new ResizeObserver(size);ro.observe($('stage'));ui();
- const f=studs.find(s=>s.lazy>0)||studs[0];call(f);document.fonts?.load("800 40px 'Baloo Da 2'",'ক').then(()=>{bt.redraw();ct.redraw();wt.redraw()}).catch(()=>{});
+ const f=studs.find(s=>s.lazy>0)||studs[0];call(f);document.fonts?.load("800 40px 'Baloo Da 2'",'ক').then(()=>{bt.redraw();ct.redraw();wt.redraw();dynTex.forEach(t=>t.redraw())}).catch(()=>{});
  if(self.__test)self.__g={setTool,punish,combo,get game(){return game},tick,strike,call,setAim,motion,get cur(){return cur},studs,rn,render:()=>rn.render(sc,cam)};else requestAnimationFrame(loop)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({studs:studs.map(s=>({...s.c,lazy:s.lazy})),hits,aim,wp}));hot?.ready?hot.ready(start):start(hot?.data);
 }
