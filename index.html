@@ -223,12 +223,12 @@ const $=i=>document.getElementById(i),T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),R=
 T.ColorManagement.legacyMode=false;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const SEED=[
- {name:'আবির',mod:9,exc:'স্যার, জ্যামে আটকা ছিলাম!',hair:'spiky',skin:'#c98d5e',shirt:'#e2442f'},
- {name:'রাফি',mod:14,exc:'রাত জেগে অ্যাসাইনমেন্ট… মানে রিলস দেখছিলাম!',hair:'curly',skin:'#a86c43',shirt:'#f4a91c',glasses:true},
- {name:'সজীব',mod:5,exc:'অ্যালার্ম দিছিলাম স্যার, ফোনের চার্জ শেষ!',hair:'short',skin:'#d9a273',shirt:'#2f7fc4',beard:true},
- {name:'জিসান',mod:21,exc:'কাল থেকে পাক্কা সিরিয়াস হবো!',hair:'cap',skin:'#b97a4d',shirt:'#7a4fb0'},
- {name:'মিথুন',mod:7,exc:'স্যার, বন্ধুর নোট কপি করতে গিয়ে দেরি!',hair:'long',skin:'#c58a5c',shirt:'#1f9d8a',glasses:true},
- {name:'তুষার',mod:11,exc:'অ্যাসাইনমেন্ট লিখছিলাম, সেভ করতে ভুলে গেছি!',hair:'bald',skin:'#8f5a38',shirt:'#f0e4c8',beard:true}];
+ {name:'আবির',mod:9,exc:'স্যার, জ্যামে আটকা ছিলাম!',hair:'spiky',skin:'#c98d5e',shirt:'#e2442f',vpId:0},
+ {name:'রাফি',mod:14,exc:'রাত জেগে অ্যাসাইনমেন্ট… মানে রিলস দেখছিলাম!',hair:'curly',skin:'#a86c43',shirt:'#f4a91c',glasses:true,vpId:1},
+ {name:'সজীব',mod:5,exc:'অ্যালার্ম দিছিলাম স্যার, ফোনের চার্জ শেষ!',hair:'short',skin:'#d9a273',shirt:'#2f7fc4',beard:true,vpId:2},
+ {name:'জিসান',mod:21,exc:'কাল থেকে পাক্কা সিরিয়াস হবো!',hair:'cap',skin:'#b97a4d',shirt:'#7a4fb0',vpId:3},
+ {name:'মিথুন',mod:7,exc:'স্যার, বন্ধুর নোট কপি করতে গিয়ে দেরি!',hair:'long',skin:'#c58a5c',shirt:'#1f9d8a',glasses:true,vpId:4},
+ {name:'তুষার',mod:11,exc:'অ্যাসাইনমেন্ট লিখছিলাম, সেভ করতে ভুলে গেছি!',hair:'bald',skin:'#8f5a38',shirt:'#f0e4c8',beard:true,vpId:5}];
 const TS={
  scale:['স্যার, আর পারতেছি না!','কান ধরছি স্যার!','প্রমিস, আর করবো না!'],
  duster:['হাঁচ্চো! চোখে চক ঢুকে গেল!','স্যার, আর পারতেছি না!'],
@@ -1013,13 +1013,40 @@ const preloadVoices=()=>{if(voiceDecStarted||!AC)return;voiceDecStarted=true;
  if(CHATTER_B64?.teacher_shush)AC.decodeAudioData(b64ToBuf(CHATTER_B64.teacher_shush)).then(buf=>{shushBuf=buf}).catch(()=>{});
  if(CHATTER_B64?.chatter_mix)AC.decodeAudioData(b64ToBuf(CHATTER_B64.chatter_mix)).then(buf=>{chatterBuf=buf;if(chatState==='noisy')ensureChatterAudio()}).catch(()=>{})};
 const stopVoice=()=>{clearTimeout(voiceTimer);if(curVoiceSrc){try{curVoiceSrc.stop()}catch{}curVoiceSrc=null}if(curVoiceEl){try{curVoiceEl.pause();curVoiceEl.currentTime=0}catch{}curVoiceEl=null}};
+/* 8 unmistakably distinct funny voice tone profiles (pitch + EQ + formant + optional vibrato) */
+const VOICE_PROFILES=[
+ {name:'চিপমাংক',rate:1.28,type:'highshelf',freq:2400,gain:6,Q:.7,hp:240,vol:1.2},      // আবির: bright squeaky kid
+ {name:'নাকে-কথা',rate:1.15,type:'peaking',freq:1350,gain:9,Q:2.3,hp:190,vol:1.28},      // রাফি: nasal nerdy fast-talker
+ {name:'ভারী ঘুমঘুম',rate:.78,type:'lowshelf',freq:220,gain:8,Q:.7,lp:2500,vol:1.4},     // সজীব: deep sleepy husky
+ {name:'ঢিমে-বোকাটে',rate:.87,type:'peaking',freq:480,gain:6,Q:1.3,lp:3200,vol:1.32},    // জিসান: slow goofy drawl
+ {name:'চিকন চিল্লা',rate:1.38,type:'highshelf',freq:2900,gain:7,Q:.7,hp:320,vol:1.18}, // মিথুন: ultra-high panicked squeaker
+ {name:'দানব-আঙ্কেল',rate:.72,type:'lowshelf',freq:180,gain:10,Q:.8,lp:2100,vol:1.45},  // তুষার: booming giant uncle
+ {name:'কাঁপুনে কার্টুন',rate:1.22,type:'peaking',freq:1850,gain:6,Q:1.5,vib:12,vol:1.22}, // extra: wobbling cartoon
+ {name:'মেগাফোন গলা',rate:.96,type:'bandpass',freq:1150,gain:0,Q:1.35,vol:1.65}];       // extra: raspy megaphone
+const getVoiceProfile=s=>{
+ if(!s)return VOICE_PROFILES[0];
+ if(s.c.vpId!==undefined)return VOICE_PROFILES[s.c.vpId%VOICE_PROFILES.length];
+ // Deterministic hash from student name so every custom student gets their own unique stable tone
+ let h=0;const nm=s.c.name||'';for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))|0;
+ const idx=studs.indexOf(s);const pid=((Math.abs(h)+(idx>=0?idx:0))%VOICE_PROFILES.length);
+ s.c.vpId=pid;return VOICE_PROFILES[pid]};
 const speakStudent=(s,msg,delay=0)=>{if(!on)return;const key=VOICE_TEXT[msg];if(!key||!VOICE_B64[key])return;
  ac();preloadVoices();stopVoice();
- const rate=s?(s.c.vp||(s.c.vp=.94+R()*.24)):1.02;
+ const prof=getVoiceProfile(s);
  const fire=()=>{if(!on)return;const buf=voiceBuf.get(key);
-  if(buf&&AC){const src=AC.createBufferSource(),g=AC.createGain();src.buffer=buf;src.playbackRate.value=rate;g.gain.value=1.25;
-   src.connect(g).connect(AC.destination);src.onended=()=>{if(curVoiceSrc===src)curVoiceSrc=null};curVoiceSrc=src;src.start()}
-  else{const a=new Audio('data:audio/mpeg;base64,'+VOICE_B64[key]);a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;a.playbackRate=rate;a.volume=1;curVoiceEl=a;a.play().catch(()=>{})}};
+  if(buf&&AC){const src=AC.createBufferSource();src.buffer=buf;src.playbackRate.value=prof.rate;
+   let node=src;
+   if(prof.hp){const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=prof.hp;node.connect(hp);node=hp}
+   if(prof.lp){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=prof.lp;node.connect(lp);node=lp}
+   const eq=AC.createBiquadFilter();eq.type=prof.type;eq.frequency.value=prof.freq;eq.Q.value=prof.Q||1;if(prof.type!=='bandpass')eq.gain.value=prof.gain||0;
+   node.connect(eq);node=eq;
+   let lfo=null;
+   if(prof.vib){lfo=AC.createOscillator();const lg=AC.createGain();lfo.frequency.value=prof.vib;lg.gain.value=.045;lfo.connect(lg).connect(src.playbackRate);lfo.start()}
+   const g=AC.createGain();g.gain.value=prof.vol||1.25;
+   node.connect(g).connect(AC.destination);
+   src.onended=()=>{try{lfo?.stop()}catch{}if(curVoiceSrc===src)curVoiceSrc=null};
+   curVoiceSrc=src;src.start()}
+  else{const a=new Audio('data:audio/mpeg;base64,'+VOICE_B64[key]);a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;a.playbackRate=prof.rate;a.volume=1;curVoiceEl=a;a.play().catch(()=>{})}};
  if(delay>0)voiceTimer=setTimeout(fire,delay*1000);else fire()};
 
 /* ambient classroom chatter after 5s + teacher "এই সবাই চুপ করো!" button */
