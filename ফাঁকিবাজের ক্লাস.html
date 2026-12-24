@@ -53,7 +53,7 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 var(--d);margin:0;text-shadow:0 2px 0 #f
 #enrollBar a:hover{filter:brightness(1.06);transform:translateY(-1px)}
 #enrollBar a:active{transform:translateY(1px);box-shadow:0 1px 0 #a36400}
 .playing #enrollBar{display:none}
-@media(max-width:620px){#enrollBar{top:8px;right:8px;padding:4px 4px 4px 9px;font-size:11.5px;gap:6px}#enrollBar a{padding:6px 10px;font-size:12px}}
+@media(max-width:620px){#rotBar{display:none!important}#top{left:10px;bottom:10px}h1{font-size:clamp(18px,4.8vw,21px)}#enrollBar{top:auto;right:8px;bottom:8px;flex-direction:column;align-items:center;gap:3px;padding:5px 7px;border-radius:12px;border-width:1.5px;font-size:10.5px;line-height:1.1}#enrollBar a{padding:5px 11px;font-size:11.5px;width:100%;justify-content:center}#cam{top:10px!important;right:10px}}
 #cam video{display:block;width:100%;transform:scaleX(-1)}
 #dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--mari);border:3px solid #fff}
 #msg{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;background:var(--bg);border:8px solid var(--wood);border-radius:12px;padding:20px 26px;width:min(400px,88vw)}
@@ -170,7 +170,7 @@ label.c{display:flex;align-items:center;gap:9px;min-height:44px}label.c input{wi
    <button id="add">নতুন student</button>
    <button id="edit">চেহারা বদলাও</button>
    <button id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg><span id="sndT">শব্দ চালু</span></button>
-   <button type="button" id="shushDock" title="ক্লাসের সবাইকে চুপ করান">🤫 সবাই চুপ করো</button>
+   <button type="button" id="shushDock" hidden title="ক্লাসের সবাইকে চুপ করান">🤫 সবাই চুপ করো</button>
   </div>
  </div>
  <div class="dk-bot">
@@ -1222,7 +1222,7 @@ const speakStudent=(s,msg,delay=0)=>{if(!on)return;const key=VOICE_TEXT[msg];if(
 /* ambient classroom chatter after 5s + teacher "এই সবাই চুপ করো!" button */
 const CHAT_LINES=['দোস্ত, চা খাবি?','প্রক্সিটা দিস রে!','রিলস দেখছিস?','নোট দে ভাই!','অ্যাসাইনমেন্ট করছিস?','স্যার দেখতেছে না!','সিঙ্গারা খাবি?','ঘুম পাইতেছে...','ক্লাস কখন শেষ?','হাহা! হেবি হইছে!'];
 const QUIET_LINES=['হিস্‌স্‌... চুপ!','স্যার খ্যাপছে...','চুপ! চুপ!','শশ্‌শ্‌...'];
-let chatState='idle',chatIdle=0,chatWait=5,chatSpawnT=0,chatSrc=null,chatGain=null,chatEl=null,chBubs=[],chatSilenceT=null;
+let chatState='idle',chatIdle=0,chatWait=10,chatSpawnT=0,chatSrc=null,chatGain=null,chatEl=null,chBubs=[],chatSilenceT=null;
 const stopChatterAudio=(fadeSec=0)=>{
  if(chatGain&&AC&&chatSrc){const t=AC.currentTime;chatGain.gain.cancelScheduledValues(t);
   if(fadeSec>0){chatGain.gain.setValueAtTime(chatGain.gain.value,t);chatGain.gain.linearRampToValueAtTime(.0001,t+fadeSec);const s0=chatSrc;setTimeout(()=>{try{s0.stop()}catch{}if(chatSrc===s0)chatSrc=null},fadeSec*1000+80)}
@@ -1239,16 +1239,16 @@ const ensureChatterAudio=()=>{if(!on||chatState!=='noisy')return;
  else if(!chatEl&&CHATTER_B64?.chatter_mix&&AC?.state==='running'){const a=new Audio('data:audio/mpeg;base64,'+CHATTER_B64.chatter_mix);a.loop=true;a.volume=.42;chatEl=a;a.play().catch(()=>{chatEl=null})}};
 const startChatter=()=>{if(chatState!=='idle'||game||$('dlg').open)return;chatState='noisy';chatSpawnT=.2;
  const btn=$('shush'),db=$('shushDock');btn.textContent='🤫 এই সবাই চুপ করো!';btn.disabled=false;btn.hidden=false;
- db.classList.add('noisy');db.disabled=false;db.textContent='🤫 এই সবাই চুপ করো!';
+ db.hidden=false;db.classList.add('noisy');db.disabled=false;db.textContent='🤫 এই সবাই চুপ করো!';
  spawnChatBub();setTimeout(()=>{if(chatState==='noisy')spawnChatBub()},420);
  if(AC){preloadVoices();ensureChatterAudio()}};
-const stopChatterNow=()=>{clearTimeout(chatSilenceT);chatState='idle';chatIdle=0;chatWait=12;$('shush').hidden=true;const db=$('shushDock');db.classList.remove('noisy');db.disabled=false;db.textContent='🤫 সবাই চুপ করো';stopChatterAudio(0);clearChatBubs(false)};
+const stopChatterNow=()=>{clearTimeout(chatSilenceT);chatState='idle';chatIdle=0;chatWait=10;$('shush').hidden=true;const db=$('shushDock');db.hidden=true;db.classList.remove('noisy');db.disabled=false;db.textContent='🤫 সবাই চুপ করো';stopChatterAudio(0);clearChatBubs(false)};
 const shushClass=()=>{if(chatState==='silencing')return;ac();preloadVoices();stopVoice();
  const btn=$('shush'),db=$('shushDock');btn.disabled=true;btn.textContent='চুপ হচ্ছে…';db.disabled=true;db.classList.remove('noisy');db.textContent='চুপ হচ্ছে…';chatState='silencing';
  if(on){if(shushBuf&&AC){const src=AC.createBufferSource(),g=AC.createGain();src.buffer=shushBuf;g.gain.value=1.35;src.connect(g).connect(AC.destination);src.onended=()=>{if(curVoiceSrc===src)curVoiceSrc=null};curVoiceSrc=src;src.start()}
   else if(CHATTER_B64?.teacher_shush){const a=new Audio('data:audio/mpeg;base64,'+CHATTER_B64.teacher_shush);a.volume=1;curVoiceEl=a;a.play().catch(()=>{})}}
  stopChatterAudio(2.4);clearChatBubs(true);
- clearTimeout(chatSilenceT);chatSilenceT=setTimeout(()=>{chatState='idle';chatIdle=0;chatWait=18;btn.hidden=true;btn.disabled=false;btn.textContent='🤫 এই সবাই চুপ করো!';db.disabled=false;db.textContent='🤫 সবাই চুপ করো'},2700)};
+ clearTimeout(chatSilenceT);chatSilenceT=setTimeout(()=>{chatState='idle';chatIdle=0;chatWait=18;btn.hidden=true;btn.disabled=false;btn.textContent='🤫 এই সবাই চুপ করো!';db.hidden=true;db.disabled=false;db.textContent='🤫 সবাই চুপ করো'},2700)};
 const stepChatter=dt=>{
  if(game||$('dlg').open){if(chatState==='noisy')stopChatterNow();return}
  if(chatState==='idle'){chatIdle+=dt;if(chatIdle>=chatWait)startChatter()}
