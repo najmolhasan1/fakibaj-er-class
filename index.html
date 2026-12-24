@@ -22,7 +22,11 @@ button{cursor:pointer;border:0;min-height:44px;border-radius:10px;padding:6px 14
 </head><body>
 <style>
 #stage{position:relative;flex:1 1 auto;min-height:min(360px,52dvh);overflow:hidden;background:#d9c89c}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#cv.drag{cursor:grabbing}
+#rotBar{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:3px;background:#0d2c26d9;border:2px solid var(--wood);border-radius:11px;padding:3px;z-index:4;box-shadow:0 3px 10px #0004}
+#rotBar button{min-height:34px;min-width:34px;padding:0 9px;border-radius:8px;background:transparent;color:var(--ink);font:700 15px/1 var(--d);border:0;display:inline-flex;align-items:center;justify-content:center}
+#rotBar button:hover{background:#1b5a4e}#rotBar button:active{background:var(--mari);color:#2a1a0e}
+#rotBar #rotMid{min-width:28px;font-size:13px;color:var(--mari)}
 #top{position:absolute;left:16px;top:12px;pointer-events:none;color:#3a2412}
 h1{font:800 clamp(28px,4.6vw,44px)/1.05 var(--d);margin:0;text-shadow:0 2px 0 #fff3cf}
 #hint{margin:4px 0 0;font-weight:600;font-size:15px;max-width:min(27em,78vw);width:fit-content;background:#fff6df;padding:4px 11px;border-radius:9px}#hint:empty{display:none}
@@ -46,6 +50,7 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 var(--d);margin:0;text-shadow:0 2px 0 #f
  <div id="cam" hidden><video id="vid" playsinline muted></video><i id="dot"></i></div>
  <div id="hud" hidden><b id="hT">৩০</b><span>স্কোর <strong id="hS">০</strong></span><span>সোজা <strong id="hN">০</strong></span><em id="hC"></em></div>
  <div id="msg" hidden><b id="msgb">পুরো ক্লাস সোজা!</b><p id="msgp"></p><button id="again">আবার ফাঁকি শুরু</button> <button id="norm" hidden>সাধারণ খেলা</button></div>
+ <div id="rotBar" role="group" aria-label="ক্যামেরা ঘোরান"><button type="button" id="rotL" title="বামে ঘোরান (A / ←)" aria-label="বামে ঘোরান">◀</button><button type="button" id="rotMid" title="মাঝে আনুন (R)" aria-label="ক্যামেরা মাঝে আনুন">●</button><button type="button" id="rotR" title="ডানে ঘোরান (D / →)" aria-label="ডানে ঘোরান">▶</button></div>
 </main>
 <style>
 #dock{background:var(--bg);border-top:8px solid var(--wood);padding:11px max(16px,calc(50vw - 640px)) 13px;display:grid;gap:10px;touch-action:pan-y}
@@ -838,7 +843,7 @@ const ui=()=>{const m=$('ddMenu');m.replaceChildren(...studs.map(s=>{const b=doc
  $('tHand').setAttribute('aria-pressed',aim==='hand');$('tBack').setAttribute('aria-pressed',aim==='back');$('bar').style.width=(cur?cur.lazy:0)+'%';$('mt').textContent=cur?cur.c.name+'-এর ফাঁকিবাজি '+bn(Math.round(cur.lazy))+'%':'কাউকে ডাকেন';const P=!!cur?.pun;$('hit').disabled=!cur||P;$('edit').disabled=!cur||P||!!game;$('add').disabled=!!game;document.querySelectorAll('[data-p]').forEach(b=>{b.disabled=!cur||!!game||P;b.setAttribute('aria-pressed',cur?.pun?.k===b.dataset.p)});
  $('tools').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wp));bt.redraw()};
 const setTool=k=>{TOOLS[wp].g.visible=false;wp=k;TOOLS[k].g.visible=true;ui()};
-const tip=()=>hint(cam2?'ক্যামেরার সামনে হাত দিয়ে জোরে বাড়ি মারেন':'');
+const tip=()=>hint(cam2?'হাত বামে-ডানে নাড়িয়ে ঘোরান, জোরে ঝাপটে বাড়ি মারেন':'');
 function call(s){if(s===cur||(game&&cur&&game.on&&!(cur.lazy<=0))||(game&&game.t<=0))return;if(cur?.pun)endPun(cur);if(cur&&cur.state!=='seat'){cur.ow=0;cur.fin=false;cur.back()}cur=s;s.fin=false;s.ow=0;if(s.lazy<=0){s.lazy=100;s.book=true}if(game){s.book=false;s.call();tip();ui();return}s.call();const exc=s.c.exc||'ভাই, আমি তো সব দেখছি!';say(s,'জি ভাই? আমাকে ডাকছেন?',0,1.5);clearTimeout(call.t);call.t=setTimeout(()=>{if(cur===s&&!(s.ow>0)&&!s.fin)say(s,exc,0,3)},2300);tip();ui()}
 function setAim(a){aim=a;if(cur&&cur.state==='front'&&!(cur.ow>0)&&!cur.fin)cur.settle();ui()}
 function strike(p){ac();if(!cur||cd>0||sw||cur.state!=='front'||cur.fin||cur.pun||(game&&game.t<=0))return false;sw={t:0,p:Math.min(1,Math.max(.25,p)),hit:false};noise(500,1.2,.35*p+.08,.09,.09,2600);return true}
@@ -881,33 +886,55 @@ function runGame(dt){if(game.t<=0)return;if(!game.on){if(cur?.state==='front')ga
  if(game.t<=0){q9=[];bubT=.001;const nw=game.s>best;if(nw){best=game.s;try{localStorage.setItem('faki-best',best)}catch{}}noise(1800,3,.6,.01,.5);show(bn(game.n)+' জন সোজা!',`স্কোর ${bn(game.s)}, বাড়ি ${bn(game.h)}টা। `+(nw?'নতুন high score!':'High score '+bn(best)+'।'),'আবার খেলব',true)}}
 
 /* loop */
-const tmp=V(0,0,0),q1=new T.Quaternion();let look=V(0,1.1,-1.2);
+const tmp=V(0,0,0),q1=new T.Quaternion();let look=V(0,1.1,-1.75);
+const CAM_DEF_YAW=.24,clampYaw=v=>Math.max(-.68,Math.min(.68,v)),clampPitch=v=>Math.max(-.14,Math.min(.28,v));
+let camYaw=CAM_DEF_YAW,camYawTarget=CAM_DEF_YAW,camPitch=0,camPitchTarget=0;const rotKeys={l:0,r:0};
 function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;cam.fov=Math.min(74,Math.max(45,2*Math.atan(.36/cam.aspect)*57.3));cam.updateProjectionMatrix()}
 let clk=0;function tick(dt){clk+=dt;if(stop>0){stop-=dt;return}
  cd=Math.max(0,cd-dt);{const a=q9;q9=[];for(const j of a){j.t-=dt;j.t<=0?j.f():q9.push(j)}}if(cur?.pun)runPun(dt);if(game)runGame(dt);for(const s of studs)s.step(dt);if(!calm){fans[0].rotation.y+=dt*7;fans[1].rotation.y+=dt*6;dust.position.y=Math.sin(clk*.2)*.12;dust.position.x=Math.sin(clk*.13)*.2}hm.rotation.z=0;
+ if(rotKeys.l||rotKeys.r)camYawTarget=clampYaw(camYawTarget+(rotKeys.r-rotKeys.l)*dt*1.35);
+ const camK=1-Math.exp(-dt*7.5);camYaw+=(camYawTarget-camYaw)*camK;camPitch+=(camPitchTarget-camPitch)*camK;
  const front=cur&&cur.state==='front';zoom+=((front?1:0)-zoom)*(1-Math.exp(-dt*3));shake*=Math.exp(-dt*9);
- cam.position.set(ptr.x*.1+(R()-.5)*shake,1.72-zoom*.08+(R()-.5)*shake,3.5-zoom*.62);look.set(.08*zoom-(easel.visible?.2:0),1.12-zoom*.12+(cur?.lift||0)*.55,-1.2);cam.lookAt(look);
- // cane
- const iH=V(.82+ptr.x*.4,1.02+ptr.y*.3,1.35),iD=V(-.3-ptr.x*.25,.85+ptr.y*.15,-.42).normalize();let H1=iH,D1=iD,k=1-Math.exp(-dt*16);
+ const totYaw=Math.max(-.74,Math.min(.74,camYaw+(cam2?0:ptr.x*.1)));
+ const rad=5.65-zoom*.55,pivX=(easel.visible?-.2:0)+.06*zoom,pivY=1.08-zoom*.1+(cur?.lift||0)*.45,pivZ=-2.15;
+ const cx=Math.max(-3.65,Math.min(3.65,pivX+Math.sin(totYaw)*rad+(cam2?0:ptr.x*.14)));
+ const cy=Math.max(1.25,Math.min(2.72,2.04-zoom*.12+camPitch));
+ const cz=Math.max(.7,Math.min(4.15,pivZ+Math.cos(totYaw)*rad));
+ cam.position.set(cx+(R()-.5)*shake,cy+(R()-.5)*shake,cz);look.set(pivX,pivY,-1.75);cam.lookAt(look);
+ // cane (anchored relative to camera horizontal view so rotating left/right keeps arm natural)
+ const cf=V(look.x-cx,0,look.z-cz).normalize(),cr=V(-cf.z,0,cf.x);
+ const iH=cam.position.clone().addScaledVector(cr,.82+ptr.x*.34).addScaledVector(cf,2.12).add(V(0,-.86+ptr.y*.28,0));
+ const iD=V(0,.85+ptr.y*.15,0).addScaledVector(cr,-.3-ptr.x*.22).addScaledVector(cf,.42).normalize();let H1=iH,D1=iD,k=1-Math.exp(-dt*16);
  if(sw&&cur){sw.t+=dt;sc.updateMatrixWorld();const t=sw.hit?sw.at:tgt(),d=(aim==='hand'?V(-.6,-.14,-.78):V(-.74,-.12,-.66)).normalize(),rH=t.clone().addScaledVector(d,.04-TOOLS[wp].L).add(V(.2,.3+sw.p*.15,.2)),rD=(aim==='hand'?V(.15,.95,.2):V(.62,.7,.3)).normalize();
   if(sw.t<.13){H1=rH;D1=rD;k=1-Math.exp(-dt*30)}else if(sw.t<.2){H1=t.clone().addScaledVector(d,-TOOLS[wp].L);D1=d;k=1-Math.exp(-dt*60)}
   else if(!sw.hit){sw.hit=true;sw.at=t;cH.copy(t).addScaledVector(d,-TOOLS[wp].L);cD.copy(d);H1=cH.clone();D1=d;impact(sw.p,t)}
   else if(sw.t<.27){H1=t.clone().addScaledVector(d,-TOOLS[wp].L);D1=d}else sw=null}
- cH.lerp(H1,k);cD.lerp(D1,k).normalize();cane.position.copy(cH);cane.quaternion.setFromUnitVectors(UP,cD);const S=V(1.05,.35,2.75),mid=cH.clone().lerp(S,.32);between(fore,cH,mid);between(slv,mid,S);
+ cH.lerp(H1,k);cD.lerp(D1,k).normalize();cane.position.copy(cH);cane.quaternion.setFromUnitVectors(UP,cD);const S=cam.position.clone().addScaledVector(cr,1.04).addScaledVector(cf,.72).add(V(0,-1.48,0)),mid=cH.clone().lerp(S,.32);between(fore,cH,mid);between(slv,mid,S);
  if(bl>0){bl-=dt;const u=1-bl/.2;bs.scale.setScalar(bs.userData.s*(.6+u*.7));bs.material.opacity=1-u*u;if(bl<=0)bs.visible=false}
  for(const d of drops)if(d.l>0){d.l-=dt;d.v.y-=6*dt;d.o.position.addScaledVector(d.v,dt);if(d.l<=0||d.o.position.y<0){d.o.visible=false;d.l=0}}
  for(const q of puff)if(q.l>0){q.l-=dt;q.o.position.addScaledVector(q.v,dt);q.v.multiplyScalar(1-dt*2);q.o.scale.setScalar(1.9-q.l*1.4);q.o.material.opacity=Math.max(0,q.l*.7);if(q.l<=0)q.o.visible=false}
  if(bkl>0){bkl-=dt;if(bk.position.y>.04||bkv.y>0){bkv.y-=7*dt;bk.position.addScaledVector(bkv,dt);bk.rotation.x+=dt*7;bk.rotation.y+=dt*4}else{bk.position.y=.03;bk.rotation.x=0}if(bkl<=0)bk.visible=false}
  if(bubT>0){bubT-=dt;if(bubT<=0||!bubS)$('bub').hidden=true;else{bubS.head.getWorldPosition(tmp);tmp.y+=.38;tmp.project(cam);const b=$('bub'),w=$('stage').clientWidth,h=$('stage').clientHeight;b.style.transform=`translate(${Math.max(8,Math.min(w-b.offsetWidth-8,(tmp.x+1)/2*w-10))}px,${Math.max(8,(1-tmp.y)/2*h-b.offsetHeight-8)}px)`}}}
 
-/* pointer: drag fast to swing */
+/* pointer: slow drag rotates left/right, fast swipe swings cane, tap selects student */
 const rc=new T.Raycaster();let dn=null;const at=ev=>{const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2]};
 const under=ev=>{rc.setFromCamera(new T.Vector2(...at(ev)),cam);let best=null,bd=99;for(const s of studs){const h=rc.intersectObject(s.root,true)[0];if(h&&h.distance<bd){bd=h.distance;best=s}}return best};
-cv.onpointerdown=ev=>{ac();cv.setPointerCapture(ev.pointerId);dn={x:ev.clientX,y:ev.clientY,h:[[ev.clientX,ev.clientY,ev.timeStamp]],arm:true,moved:0}};
+cv.oncontextmenu=ev=>ev.preventDefault();
+cv.onpointerdown=ev=>{ac();cv.setPointerCapture(ev.pointerId);dn={x:ev.clientX,y:ev.clientY,ox:ev.clientX,oy:ev.clientY,yaw:camYawTarget,pitch:camPitchTarget,btn:ev.button,h:[[ev.clientX,ev.clientY,ev.timeStamp]],arm:true,moved:0,orbit:ev.button!==0};cv.classList.add('drag')};
 cv.onpointermove=ev=>{const p=at(ev);if(!cam2){ptr.x=p[0];ptr.y=p[1]}if(!dn)return;const h=dn.h;h.push([ev.clientX,ev.clientY,ev.timeStamp]);while(h.length>2&&ev.timeStamp-h[0][2]>90)h.shift();dn.moved=Math.max(dn.moved,Math.hypot(ev.clientX-dn.x,ev.clientY-dn.y));
- const L=Math.hypot(ev.clientX-h[0][0],ev.clientY-h[0][1]),v=L/Math.max(16,ev.timeStamp-h[0][2]);if(dn.arm&&v>.7&&L>36){if(strike((v-.5)/2.6))dn.arm=false}else if(v<.35)dn.arm=true};
-cv.onpointerup=ev=>{if(dn&&dn.moved<9){const s=under(ev);if(s&&s!==cur)call(s);else if(cur)strike(.5)}dn=null};cv.onpointercancel=()=>dn=null;
-addEventListener('keydown',ev=>{if($('dlg').open||/BUTTON|INPUT|SELECT/.test(ev.target.tagName))return;if(ev.code==='Space'){ev.preventDefault();strike(.6)}});
+ const L=Math.hypot(ev.clientX-h[0][0],ev.clientY-h[0][1]),v=L/Math.max(16,ev.timeStamp-h[0][2]),canHit=dn.btn===0&&cur&&cur.state==='front'&&!cur.fin&&!cur.pun&&!(game&&game.t<=0);
+ if(canHit&&dn.arm&&!dn.orbit&&v>.85&&L>42){if(strike((v-.5)/2.6))dn.arm=false}
+ else if(!dn.orbit&&(dn.btn!==0||(!canHit&&dn.moved>=9)||(dn.moved>=14&&v<.58))){dn.orbit=true;dn.ox=ev.clientX;dn.oy=ev.clientY;dn.yaw=camYawTarget;dn.pitch=camPitchTarget}
+ if(dn.orbit){camYawTarget=clampYaw(dn.yaw-(ev.clientX-dn.ox)*.0048);camPitchTarget=clampPitch(dn.pitch+(ev.clientY-dn.oy)*.0022)}
+ if(v<.35)dn.arm=true};
+const endPtr=ev=>{cv.classList.remove('drag');if(dn&&dn.btn===0&&dn.moved<9){const s=under(ev);if(s&&s!==cur)call(s);else if(cur)strike(.5)}dn=null};
+cv.onpointerup=endPtr;cv.onpointercancel=()=>{cv.classList.remove('drag');dn=null};
+cv.onwheel=ev=>{const dx=ev.shiftKey?ev.deltaY:ev.deltaX;if(Math.abs(dx)<1)return;ev.preventDefault();camYawTarget=clampYaw(camYawTarget+dx*.0024)};
+const bindRot=(id,dir)=>{const el=$(id);el.onpointerdown=ev=>{ev.preventDefault();rotKeys[dir]=1};const off=()=>{rotKeys[dir]=0};el.onpointerup=off;el.onpointerleave=off;el.onpointercancel=off};
+bindRot('rotL','l');bindRot('rotR','r');$('rotMid').onclick=()=>{camYawTarget=CAM_DEF_YAW;camPitchTarget=0};
+addEventListener('keydown',ev=>{if($('dlg').open||/BUTTON|INPUT|SELECT/.test(ev.target.tagName))return;if(ev.code==='Space'){ev.preventDefault();strike(.6)}else if(ev.code==='ArrowLeft'||ev.code==='KeyA')rotKeys.l=1;else if(ev.code==='ArrowRight'||ev.code==='KeyD')rotKeys.r=1;else if(ev.code==='KeyR'){camYawTarget=CAM_DEF_YAW;camPitchTarget=0}});
+addEventListener('keyup',ev=>{if(ev.code==='ArrowLeft'||ev.code==='KeyA')rotKeys.l=0;else if(ev.code==='ArrowRight'||ev.code==='KeyD')rotKeys.r=0});
+addEventListener('blur',()=>{rotKeys.l=rotKeys.r=0});
 $('hit').onclick=()=>strike(.45+R()*.5);$('tHand').onclick=()=>setAim('hand');$('tBack').onclick=()=>setAim('back');
 const SND_ON='<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/>';
 const SND_OFF='<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>';
@@ -920,8 +947,8 @@ $('again').onclick=()=>{if(game){combo();return}$('msg').hidden=true;hits=0;stud
 /* webcam: movement between frames swings the cane */
 let cam2=null,prev=null,lastM=0,armed=true;const mc=document.createElement('canvas');mc.width=64;mc.height=48;const mx=mc.getContext('2d',{willReadFrequently:true});
 function motion(px,pv){let n=0,sx=0,sy=0;for(let i=0;i<px.length;i+=4){const d=Math.abs(px[i]-pv[i])+Math.abs(px[i+1]-pv[i+1])+Math.abs(px[i+2]-pv[i+2]);if(d>70){const j=i/4;n++;sx+=j%64;sy+=j/64|0}}return n<25?{a:0}:{a:n/3072,x:1-sx/n/64,y:sy/n/48}}
-function watch(now){if(!cam2||now-lastM<45||$('vid').readyState<2)return;lastM=now;mx.drawImage($('vid'),0,0,64,48);const px=mx.getImageData(0,0,64,48).data;if(prev){const m=motion(px,prev);if(m.a){ptr.x+=((m.x*2-1)-ptr.x)*.4;ptr.y+=((1-m.y*2)-ptr.y)*.4;$('dot').style.left=(ptr.x+1)*50+'%';$('dot').style.top=(1-ptr.y)*50+'%'}
-  if(armed&&m.a>.13){if(strike(m.a*2.6))armed=false}else if(m.a<.06)armed=true}prev=px}
+function watch(now){if(!cam2||now-lastM<45||$('vid').readyState<2)return;lastM=now;mx.drawImage($('vid'),0,0,64,48);const px=mx.getImageData(0,0,64,48).data;if(prev){const m=motion(px,prev);if(m.a){ptr.x+=((m.x*2-1)-ptr.x)*.35;ptr.y+=((1-m.y*2)-ptr.y)*.35;if(m.a>.015&&m.a<.135)camYawTarget=clampYaw(camYawTarget+(ptr.x*1.1-camYawTarget)*.24);$('dot').style.left=(ptr.x+1)*50+'%';$('dot').style.top=(1-ptr.y)*50+'%'}
+  if(armed&&m.a>.135){if(strike(m.a*2.6))armed=false}else if(m.a<.06)armed=true}prev=px}
 function camOff(){cam2?.getTracks().forEach(t=>t.stop());cam2=prev=null;$('cam').hidden=true;$('camB').textContent='ক্যামেরায় মারব'}
 $('camB').onclick=async()=>{ac();if(cam2){camOff();tip();return}try{cam2=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240,facingMode:'user'}});$('vid').srcObject=cam2;await $('vid').play();$('cam').hidden=false;$('camB').textContent='ক্যামেরা বন্ধ';tip()}catch{camOff();hint('এখানে ক্যামেরা পাওয়া গেল না।')}};
 
