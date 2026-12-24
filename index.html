@@ -43,7 +43,7 @@ button{cursor:pointer;border:0;min-height:44px;border-radius:10px;padding:6px 14
 #top{position:absolute;left:16px;bottom:12px;pointer-events:none;color:#3a2412}
 h1{font:800 clamp(28px,4.6vw,44px)/1.05 var(--d);margin:0;text-shadow:0 2px 0 #fff3cf}
 #hint{margin:4px 0 0;font-weight:600;font-size:15px;max-width:min(27em,78vw);width:fit-content;background:#fff6df;padding:4px 11px;border-radius:9px}#hint:empty{display:none}
-#bub{position:absolute;left:0;top:0;max-width:min(270px,62vw);background:#fffdf5;color:#2a1a0e;font:600 18px/1.25 var(--d);padding:9px 15px 7px;border-radius:18px;pointer-events:none;box-shadow:0 4px 0 #0003;will-change:transform}
+#bub{display:none!important;position:absolute;left:0;top:0;max-width:min(270px,62vw);background:#fffdf5;color:#2a1a0e;font:600 18px/1.25 var(--d);padding:9px 15px 7px;border-radius:18px;pointer-events:none;box-shadow:0 4px 0 #0003;will-change:transform}
 #bub::after{content:"";position:absolute;left:22px;bottom:-11px;border:12px solid transparent;border-top-color:#fffdf5;border-bottom:0;border-left:0}
 #bub.ow{background:var(--red);color:#fff;font-size:25px}#bub.ow::after{border-top-color:var(--red)}
 #cam{position:absolute;right:14px;top:64px;width:148px;border-radius:12px;overflow:hidden;border:4px solid var(--wood);background:#000}
@@ -1222,7 +1222,7 @@ const speakStudent=(s,msg,delay=0)=>{if(!on)return;const key=VOICE_TEXT[msg];if(
 /* ambient classroom chatter after 5s + teacher "এই সবাই চুপ করো!" button */
 const CHAT_LINES=['দোস্ত, চা খাবি?','প্রক্সিটা দিস রে!','রিলস দেখছিস?','নোট দে ভাই!','অ্যাসাইনমেন্ট করছিস?','স্যার দেখতেছে না!','সিঙ্গারা খাবি?','ঘুম পাইতেছে...','ক্লাস কখন শেষ?','হাহা! হেবি হইছে!'];
 const QUIET_LINES=['হিস্‌স্‌... চুপ!','স্যার খ্যাপছে...','চুপ! চুপ!','শশ্‌শ্‌...'];
-let chatState='idle',chatIdle=0,chatWait=10,chatSpawnT=0,chatSrc=null,chatGain=null,chatEl=null,chBubs=[],chatSilenceT=null;
+let chatState='idle',chatIdle=0,chatWait=15,chatSpawnT=0,chatSrc=null,chatGain=null,chatEl=null,chBubs=[],chatSilenceT=null;
 const stopChatterAudio=(fadeSec=0)=>{
  if(chatGain&&AC&&chatSrc){const t=AC.currentTime;chatGain.gain.cancelScheduledValues(t);
   if(fadeSec>0){chatGain.gain.setValueAtTime(chatGain.gain.value,t);chatGain.gain.linearRampToValueAtTime(.0001,t+fadeSec);const s0=chatSrc;setTimeout(()=>{try{s0.stop()}catch{}if(chatSrc===s0)chatSrc=null},fadeSec*1000+80)}
@@ -1242,7 +1242,7 @@ const startChatter=()=>{if(chatState!=='idle'||game||$('dlg').open)return;chatSt
  db.hidden=false;db.classList.add('noisy');db.disabled=false;db.textContent='🤫 এই সবাই চুপ করো!';
  spawnChatBub();setTimeout(()=>{if(chatState==='noisy')spawnChatBub()},420);
  if(AC){preloadVoices();ensureChatterAudio()}};
-const stopChatterNow=()=>{clearTimeout(chatSilenceT);chatState='idle';chatIdle=0;chatWait=10;$('shush').hidden=true;const db=$('shushDock');db.hidden=true;db.classList.remove('noisy');db.disabled=false;db.textContent='🤫 সবাই চুপ করো';stopChatterAudio(0);clearChatBubs(false)};
+const stopChatterNow=()=>{clearTimeout(chatSilenceT);chatState='idle';chatIdle=0;chatWait=15;$('shush').hidden=true;const db=$('shushDock');db.hidden=true;db.classList.remove('noisy');db.disabled=false;db.textContent='🤫 সবাই চুপ করো';stopChatterAudio(0);clearChatBubs(false)};
 const shushClass=()=>{if(chatState==='silencing')return;ac();preloadVoices();stopVoice();
  const btn=$('shush'),db=$('shushDock');btn.disabled=true;btn.textContent='চুপ হচ্ছে…';db.disabled=true;db.classList.remove('noisy');db.textContent='চুপ হচ্ছে…';chatState='silencing';
  if(on){if(shushBuf&&AC){const src=AC.createBufferSource(),g=AC.createGain();src.buffer=shushBuf;g.gain.value=1.35;src.connect(g).connect(AC.destination);src.onended=()=>{if(curVoiceSrc===src)curVoiceSrc=null};curVoiceSrc=src;src.start()}
@@ -1318,17 +1318,21 @@ function runGame(dt){if(game.t<=0)return;if(!game.on){if(cur?.state==='front')ga
 const tmp=V(0,0,0),q1=new T.Quaternion();let look=V(0,1.1,-1.75);
 const CAM_DEF_YAW=.24,clampYaw=v=>Math.max(-.68,Math.min(.68,v)),clampPitch=v=>Math.max(-.14,Math.min(.28,v));
 let camYaw=CAM_DEF_YAW,camYawTarget=CAM_DEF_YAW,camPitch=0,camPitchTarget=0;const rotKeys={l:0,r:0};
-function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;cam.fov=Math.min(74,Math.max(45,2*Math.atan(.36/cam.aspect)*57.3));cam.updateProjectionMatrix()}
+function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;
+ const hTan=Math.tan(46*Math.PI/360)*1.95;
+ cam.fov=Math.min(76,Math.max(46,2*Math.atan(hTan/Math.max(.65,cam.aspect))*57.2958));
+ cam.updateProjectionMatrix()}
 let clk=0;function tick(dt){clk+=dt;if(stop>0){stop-=dt;return}
  cd=Math.max(0,cd-dt);{const a=q9;q9=[];for(const j of a){j.t-=dt;j.t<=0?j.f():q9.push(j)}}if(cur?.pun)runPun(dt);if(game)runGame(dt);stepChatter(dt);for(const s of studs)s.step(dt);if(!calm){fans[0].rotation.y+=dt*7;fans[1].rotation.y+=dt*6;dust.position.y=Math.sin(clk*.2)*.12;dust.position.x=Math.sin(clk*.13)*.2}hm.rotation.z=0;
  if(rotKeys.l||rotKeys.r)camYawTarget=clampYaw(camYawTarget+(rotKeys.r-rotKeys.l)*dt*1.35);
  const camK=1-Math.exp(-dt*7.5);camYaw+=(camYawTarget-camYaw)*camK;camPitch+=(camPitchTarget-camPitch)*camK;
  const front=cur&&cur.state==='front';zoom+=((front?1:0)-zoom)*(1-Math.exp(-dt*3));shake*=Math.exp(-dt*9);
  const totYaw=Math.max(-.74,Math.min(.74,camYaw+(cam2?0:ptr.x*.1)));
- const rad=5.65-zoom*.55,pivX=(easel.visible?-.2:0)+.06*zoom,pivY=1.08-zoom*.1+(cur?.lift||0)*.45,pivZ=-2.15;
- const cx=Math.max(-3.65,Math.min(3.65,pivX+Math.sin(totYaw)*rad+(cam2?0:ptr.x*.14)));
- const cy=Math.max(1.25,Math.min(2.72,2.04-zoom*.12+camPitch));
- const cz=Math.max(.7,Math.min(4.15,pivZ+Math.cos(totYaw)*rad));
+ const mobBack=cam.aspect<1.45?(1.45-cam.aspect)*1.45:0;
+ const rad=5.65-zoom*.55+mobBack,pivX=(easel.visible?-.2:0)+.06*zoom,pivY=1.08-zoom*.1+(cur?.lift||0)*.45,pivZ=-2.15;
+ const cx=Math.max(-3.85,Math.min(3.85,pivX+Math.sin(totYaw)*rad+(cam2?0:ptr.x*.14)));
+ const cy=Math.max(1.25,Math.min(2.72,2.04-zoom*.12+camPitch+(cam.aspect<1.3?.18:0)));
+ const cz=Math.max(.7,Math.min(4.35,pivZ+Math.cos(totYaw)*rad));
  cam.position.set(cx+(R()-.5)*shake,cy+(R()-.5)*shake,cz);look.set(pivX,pivY,-1.75);cam.lookAt(look);
  // cane (anchored relative to camera horizontal view so rotating left/right keeps arm natural)
  const cf=V(look.x-cx,0,look.z-cz).normalize(),cr=V(-cf.z,0,cf.x);
