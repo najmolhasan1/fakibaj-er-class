@@ -27,7 +27,7 @@ button{cursor:pointer;border:0;min-height:44px;border-radius:10px;padding:6px 14
 #rotBar button{min-height:34px;min-width:34px;padding:0 9px;border-radius:8px;background:transparent;color:var(--ink);font:700 15px/1 var(--d);border:0;display:inline-flex;align-items:center;justify-content:center}
 #rotBar button:hover{background:#1b5a4e}#rotBar button:active{background:var(--mari);color:#2a1a0e}
 #rotBar #rotMid{min-width:28px;font-size:13px;color:var(--mari)}
-#shush{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 22px;border-radius:999px;background:linear-gradient(180deg,#f04a32,#c82818);color:#fffdf5;border:3px solid var(--mari);font:800 20px/1.1 var(--d);box-shadow:0 5px 0 #7a180f,0 10px 24px #0006;animation:shushPulse .9s ease-in-out infinite alternate;white-space:nowrap}
+#shush{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:5px 15px;border-radius:999px;background:linear-gradient(180deg,#f04a32,#c82818);color:#fffdf5;border:2px solid var(--mari);font:800 15px/1.1 var(--d);box-shadow:0 3px 0 #7a180f,0 6px 16px #0005;animation:shushPulse .9s ease-in-out infinite alternate;white-space:nowrap}
 #shush:hover{filter:brightness(1.07)}
 #shush:active:not(:disabled){transform:translateX(-50%) translateY(2px);box-shadow:0 2px 0 #7a180f}
 #shush:disabled{opacity:.88;animation:none;background:#446b62;border-color:#84b8ac;box-shadow:0 3px 0 #1f3c35;cursor:default}
@@ -43,9 +43,9 @@ button{cursor:pointer;border:0;min-height:44px;border-radius:10px;padding:6px 14
 #top{position:absolute;left:16px;bottom:12px;pointer-events:none;color:#3a2412}
 h1{font:800 clamp(28px,4.6vw,44px)/1.05 var(--d);margin:0;text-shadow:0 2px 0 #fff3cf}
 #hint{margin:4px 0 0;font-weight:600;font-size:15px;max-width:min(27em,78vw);width:fit-content;background:#fff6df;padding:4px 11px;border-radius:9px}#hint:empty{display:none}
-#bub{display:none!important;position:absolute;left:0;top:0;max-width:min(270px,62vw);background:#fffdf5;color:#2a1a0e;font:600 18px/1.25 var(--d);padding:9px 15px 7px;border-radius:18px;pointer-events:none;box-shadow:0 4px 0 #0003;will-change:transform}
-#bub::after{content:"";position:absolute;left:22px;bottom:-11px;border:12px solid transparent;border-top-color:#fffdf5;border-bottom:0;border-left:0}
-#bub.ow{background:var(--red);color:#fff;font-size:25px}#bub.ow::after{border-top-color:var(--red)}
+#bub{position:absolute;left:0;top:0;max-width:min(210px,56vw);background:#fffdf5;color:#2a1a0e;font:600 14.5px/1.2 var(--d);padding:6px 11px 5px;border-radius:13px;pointer-events:none;box-shadow:0 3px 0 #0003;will-change:transform}
+#bub::after{content:"";position:absolute;left:18px;bottom:-8px;border:9px solid transparent;border-top-color:#fffdf5;border-bottom:0;border-left:0}
+#bub.ow{background:var(--red);color:#fff;font-size:17px}#bub.ow::after{border-top-color:var(--red)}
 #cam{position:absolute;right:14px;top:64px;width:148px;border-radius:12px;overflow:hidden;border:4px solid var(--wood);background:#000}
 #enrollBar{position:absolute;right:12px;top:12px;z-index:7;display:inline-flex;align-items:center;gap:9px;padding:6px 6px 6px 13px;border-radius:999px;background:#1c0c3bd9;border:2px solid var(--mari);color:#fffdf5;font:700 13.5px/1.15 var(--d);box-shadow:0 4px 14px #0006;backdrop-filter:blur(4px);white-space:nowrap}
 #enrollBar .eb-time{color:#ffe7a8}
@@ -53,7 +53,7 @@ h1{font:800 clamp(28px,4.6vw,44px)/1.05 var(--d);margin:0;text-shadow:0 2px 0 #f
 #enrollBar a:hover{filter:brightness(1.06);transform:translateY(-1px)}
 #enrollBar a:active{transform:translateY(1px);box-shadow:0 1px 0 #a36400}
 .playing #enrollBar{display:none}
-@media(max-width:620px){#rotBar{display:none!important}#top{left:10px;bottom:10px}h1{font-size:clamp(18px,4.8vw,21px)}#enrollBar{top:auto;right:8px;bottom:8px;flex-direction:column;align-items:center;gap:3px;padding:5px 7px;border-radius:12px;border-width:1.5px;font-size:10.5px;line-height:1.1}#enrollBar a{padding:5px 11px;font-size:11.5px;width:100%;justify-content:center}#cam{top:10px!important;right:10px}}
+@media(max-width:620px){#rotBar{display:none!important}#top{left:10px;bottom:10px}h1{font-size:clamp(18px,4.8vw,21px)}#enrollBar{top:auto;right:8px;bottom:8px;flex-direction:column;align-items:center;gap:3px;padding:5px 7px;border-radius:12px;border-width:1.5px;font-size:10.5px;line-height:1.1}#enrollBar a{padding:5px 11px;font-size:11.5px;width:100%;justify-content:center}#cam{top:10px!important;right:10px}#bub{font-size:12px;padding:4px 9px 3px;border-radius:10px;max-width:min(175px,54vw)}#bub.ow{font-size:13.5px}#bub::after{left:14px;bottom:-6px;border-width:7px}.ch-bub{font-size:11px;padding:3px 7px 2px;max-width:130px;border-radius:9px}#shush{top:8px;min-height:32px;padding:4px 12px;font-size:12.5px;gap:5px;border-width:2px}}
 #cam video{display:block;width:100%;transform:scaleX(-1)}
 #dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--mari);border:3px solid #fff}
 #msg{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;background:var(--bg);border:8px solid var(--wood);border-radius:12px;padding:20px 26px;width:min(400px,88vw)}
@@ -1318,21 +1318,17 @@ function runGame(dt){if(game.t<=0)return;if(!game.on){if(cur?.state==='front')ga
 const tmp=V(0,0,0),q1=new T.Quaternion();let look=V(0,1.1,-1.75);
 const CAM_DEF_YAW=.24,clampYaw=v=>Math.max(-.68,Math.min(.68,v)),clampPitch=v=>Math.max(-.14,Math.min(.28,v));
 let camYaw=CAM_DEF_YAW,camYawTarget=CAM_DEF_YAW,camPitch=0,camPitchTarget=0;const rotKeys={l:0,r:0};
-function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;
- const hTan=Math.tan(46*Math.PI/360)*1.95;
- cam.fov=Math.min(76,Math.max(46,2*Math.atan(hTan/Math.max(.65,cam.aspect))*57.2958));
- cam.updateProjectionMatrix()}
+function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;cam.fov=Math.min(74,Math.max(45,2*Math.atan(.36/cam.aspect)*57.3));cam.updateProjectionMatrix()}
 let clk=0;function tick(dt){clk+=dt;if(stop>0){stop-=dt;return}
  cd=Math.max(0,cd-dt);{const a=q9;q9=[];for(const j of a){j.t-=dt;j.t<=0?j.f():q9.push(j)}}if(cur?.pun)runPun(dt);if(game)runGame(dt);stepChatter(dt);for(const s of studs)s.step(dt);if(!calm){fans[0].rotation.y+=dt*7;fans[1].rotation.y+=dt*6;dust.position.y=Math.sin(clk*.2)*.12;dust.position.x=Math.sin(clk*.13)*.2}hm.rotation.z=0;
  if(rotKeys.l||rotKeys.r)camYawTarget=clampYaw(camYawTarget+(rotKeys.r-rotKeys.l)*dt*1.35);
  const camK=1-Math.exp(-dt*7.5);camYaw+=(camYawTarget-camYaw)*camK;camPitch+=(camPitchTarget-camPitch)*camK;
  const front=cur&&cur.state==='front';zoom+=((front?1:0)-zoom)*(1-Math.exp(-dt*3));shake*=Math.exp(-dt*9);
  const totYaw=Math.max(-.74,Math.min(.74,camYaw+(cam2?0:ptr.x*.1)));
- const mobBack=cam.aspect<1.45?(1.45-cam.aspect)*1.45:0;
- const rad=5.65-zoom*.55+mobBack,pivX=(easel.visible?-.2:0)+.06*zoom,pivY=1.08-zoom*.1+(cur?.lift||0)*.45,pivZ=-2.15;
- const cx=Math.max(-3.85,Math.min(3.85,pivX+Math.sin(totYaw)*rad+(cam2?0:ptr.x*.14)));
- const cy=Math.max(1.25,Math.min(2.72,2.04-zoom*.12+camPitch+(cam.aspect<1.3?.18:0)));
- const cz=Math.max(.7,Math.min(4.35,pivZ+Math.cos(totYaw)*rad));
+ const rad=5.65-zoom*.55,pivX=(easel.visible?-.2:0)+.06*zoom,pivY=1.08-zoom*.1+(cur?.lift||0)*.45,pivZ=-2.15;
+ const cx=Math.max(-3.65,Math.min(3.65,pivX+Math.sin(totYaw)*rad+(cam2?0:ptr.x*.14)));
+ const cy=Math.max(1.25,Math.min(2.72,2.04-zoom*.12+camPitch));
+ const cz=Math.max(.7,Math.min(4.15,pivZ+Math.cos(totYaw)*rad));
  cam.position.set(cx+(R()-.5)*shake,cy+(R()-.5)*shake,cz);look.set(pivX,pivY,-1.75);cam.lookAt(look);
  // cane (anchored relative to camera horizontal view so rotating left/right keeps arm natural)
  const cf=V(look.x-cx,0,look.z-cz).normalize(),cr=V(-cf.z,0,cf.x);
